@@ -29,12 +29,19 @@ def output_path(path):
 
 def save(df,path,index=False):
     df.to_csv(output_path(path),index=index,encoding="utf-8-sig")
+def environment():
+    pairs=read("data/environment.csv.gz",dtype=str)
+    labels=read("dictionaries/element_dictionary.csv.gz",dtype=str,keep_default_na=False)
+    table=pairs.merge(labels,on="element_id",how="left",validate="many_to_one")
+    assert table.category.notna().all()
+    return table
+
 def load():
-    s=read("data/scenes.csv",dtype={"scene_id":str,"video_id":str,"block_id":str})
-    e=read("data/environment.csv",dtype={"scene_id":str,"element_id":str})
-    b=read("data/behaviors.csv",dtype={"scene_id":str,"behavior_id":str})
+    s=read("data/scenes.csv.gz",dtype={"scene_id":str,"video_id":str,"block_id":str})
+    e=environment()
+    b=read("data/behaviors.csv.gz",dtype={"scene_id":str})
     blocks=read("data/blocks.csv",dtype={"block_id":str})
-    videos=read("data/videos.csv",dtype={"video_id":str,"source_video_id":str,"block_id":str})
+    videos=read("data/videos.csv.gz",dtype={"video_id":str,"source_group":str,"block_id":str})
     assert s.video_id.isin(videos.video_id).all() and videos.video_id.is_unique
     assert s.scene_id.is_unique and blocks.block_id.is_unique
     assert s.scene.isin(SCENES).all()

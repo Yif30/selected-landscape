@@ -1,4 +1,0 @@
-﻿role,outcomes,n,min_sum,max_sum,mean_abs_deviation,p95_abs_deviation,max_abs_deviation,warning,model_id,model_label
-场景形式,scene_S1|scene_S2|scene_S3|scene_S4,168.0,0.9398475714534813,1.10218556240294,0.01667509676318246,0.04554595130983919,0.10218556240293997,True,scenes,S1–S4 场景份额
-焦点人物,focal_behavior_1|focal_behavior_2|focal_behavior_3|focal_behavior_4|focal_behavior_5|focal_behavior_6,165.0,0.9409379749741892,1.1624469309250616,0.02073117386020514,0.05566243473316354,0.16244693092506157,True,behavior12,焦点与背景人物十二类行为份额
-背景人物,background_behavior_1|background_behavior_2|background_behavior_3|background_behavior_4|background_behavior_5|background_behavior_6,165.0,0.9225369793078325,1.2225916260078031,0.02107532733875746,0.05883952605492246,0.22259162600780313,True,behavior12,焦点与背景人物十二类行为份额

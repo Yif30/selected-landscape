@@ -98,10 +98,10 @@ def main() -> None:
     out_dir = args.output.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    scale = pd.read_csv(data_dir / "Fig4a_scale_grid.csv")
-    b = pd.read_csv(data_dir / "Fig4b_candidates.csv")
-    c = pd.read_csv(data_dir / "Fig4d_behavior_components.csv")
-    net = pd.read_csv(data_dir / "Fig4c_net_effects.csv")
+    scale = pd.read_csv(data_dir / "scale_comparison.csv")
+    b = pd.read_csv(data_dir / "Fig4a_associations.csv")
+    c = pd.read_csv(data_dir / "Fig4b_components.csv")
+    net = pd.read_csv(data_dir / "Fig4b_net_effects.csv")
     xr = pd.read_csv(geo_source_path("geography_indicators.csv"), keep_default_na=False)
     xr = xr[xr["kind"].isin(["numeric", "categorical"])].copy()
     if scale.empty or b.empty or c.empty or net.empty:

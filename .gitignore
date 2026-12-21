@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
-figures/
 .DS_Store
+.venv/
+output/
+figures/
 *.joblib
-model_artifacts/

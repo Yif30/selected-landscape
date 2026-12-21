@@ -2,11 +2,11 @@
 
 The audit distinguishes three views of the same public scene table:
   base                  every scene weighted by its duration (as reported in the main text);
-  duplicate_weighted    scenes from videos sharing the same block-level source_video_id are
+  duplicate_weighted    scenes from videos sharing the same block-level source_group are
                         down-weighted by the number of video records in that group;
-  exclude_unmatched     videos with no source_video_id are dropped before computing shares.
+  exclude_unmatched     videos with no source_group are dropped before computing shares.
 
-It also explains the difference between the 222 videos lacking a source_video_id and the
+It also explains the difference between the 222 videos lacking a source_group and the
 220 unmatched classified records mentioned in the text: two of the 222 have no classified
 scenes at all, so including or excluding them gives identical results.
 
@@ -51,17 +51,17 @@ def main() -> None:
     out = (OUT / args.output_dir) if not Path(args.output_dir).is_absolute() else Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
 
-    dt = {"scene_id": str, "video_id": str, "block_id": str, "source_video_id": str}
-    s = read("data/scenes.csv", dtype=dt)
-    v = read("data/videos.csv", dtype=dt, keep_default_na=False)
-    e = read("data/environment.csv", dtype={"scene_id": str, "element_id": str})
+    dt = {"scene_id": str, "video_id": str, "block_id": str, "source_group": str}
+    s = read("data/scenes.csv.gz", dtype=dt)
+    v = read("data/videos.csv.gz", dtype=dt, keep_default_na=False)
+    e = read("data/environment.csv.gz", dtype={"scene_id": str, "element_id": str})
 
     assert s.scene_id.is_unique and v.video_id.is_unique
     assert s.video_id.isin(v.video_id).all()
     assert e.scene_id.isin(s.scene_id).all()
 
     # ---- duplicate source-video groups within a block ----
-    v["src"] = v.source_video_id.str.strip()
+    v["src"] = v.source_group.str.strip()
     known = v.src.ne("")
     grp = v.loc[known].groupby(["block_id", "src"]).size()
     v["rep_count"] = 1.0
@@ -70,11 +70,11 @@ def main() -> None:
     rep_map = v.set_index("video_id").rep_count
     rep_counts = v.loc[known].groupby(["block_id", "src"]).size()
 
-    s = s.merge(v[["video_id", "block_id", "source_video_id", "rep_count"]].rename(
+    s = s.merge(v[["video_id", "block_id", "source_group", "rep_count"]].rename(
         columns={"block_id": "video_block_id"}), on="video_id", how="left", validate="many_to_one")
     assert (s.block_id == s.video_block_id).all()
     assert s.rep_count.notna().all()
-    matched = s.source_video_id.fillna("").str.strip().ne("")
+    matched = s.source_group.fillna("").str.strip().ne("")
     dur = s.duration_seconds.astype(float).to_numpy()
     w = dur / s.rep_count.to_numpy(float)
     is_s2 = s.scene.eq("S2").to_numpy()
@@ -119,12 +119,12 @@ def main() -> None:
     noscene_scene_rows = int(s.video_id.isin(noscene_videos).sum())
 
     rows = [
-        ("scenes_total", "all", len(s), "", "scene rows in data/scenes.csv"),
+        ("scenes_total", "all", len(s), "", "scene rows in data/scenes.csv.gz"),
         ("total_duration_seconds", "all", float(dur.sum()), "", "scene duration sum in seconds"),
         ("total_duration_hours", "all", float(dur.sum() / 3600), "898.1", "hours"),
         ("s2_share_pct", "base", s2_base, "67.1", "duration-weighted share of S2 scenes"),
-        ("s2_share_pct", "duplicate_weighted", s2_adj, "67.2", "duration divided by within-block source_video_id multiplicity"),
-        ("s2_share_pct", "exclude_unmatched", s2_excl, "67.1", "scenes whose video has a source_video_id only"),
+        ("s2_share_pct", "duplicate_weighted", s2_adj, "67.2", "duration divided by within-block source_group multiplicity"),
+        ("s2_share_pct", "exclude_unmatched", s2_excl, "67.1", "scenes whose video has a source_group only"),
         ("unique_elements", "base", n_base, "", "distinct element_id"),
         ("top80_element_count", "base", k_base, "", "elements covering 80% of exposure"),
         ("top80_element_share_pct", "base", sh_base, "3.8", "top80 count / unique elements"),
@@ -134,10 +134,10 @@ def main() -> None:
         ("unique_elements", "exclude_unmatched", n_ex, "", "distinct element_id among matched scenes"),
         ("top80_element_count", "exclude_unmatched", k_ex, "", "elements covering 80% of exposure in matched scenes"),
         ("top80_element_share_pct", "exclude_unmatched", sh_ex, "3.8", "top80 count / unique elements"),
-        ("excluded_scenes", "exclude_unmatched", miss_scenes, "", "scenes from videos without source_video_id"),
+        ("excluded_scenes", "exclude_unmatched", miss_scenes, "", "scenes from videos without source_group"),
         ("excluded_duration_seconds", "exclude_unmatched", miss_dur, "", "duration of excluded scenes"),
-        ("videos_total", "audit", len(v), "", "rows in data/videos.csv"),
-        ("videos_missing_source_video_id", "audit", len(miss_v), "", "no block-level source_video_id"),
+        ("videos_total", "audit", len(v), "", "rows in data/videos.csv.gz"),
+        ("videos_missing_source_group", "audit", len(miss_v), "", "no block-level source_group"),
         ("missing_source_with_classified_scenes", "audit", int((miss_class > 0).sum()), "", "220 unmatched classified records in text"),
         ("missing_source_without_classified_scenes", "audit", int((miss_class <= 0).sum()), "", "no classified scenes; excluded or kept gives identical shares"),
         ("missing_source_scene_rows", "audit", noscene_scene_rows, "", "scene rows belonging to the zero-classified missing-source videos"),
@@ -146,13 +146,13 @@ def main() -> None:
     df.to_csv(out / "duplicate_video_sensitivity.csv", index=False, encoding="utf-8-sig")
 
     notes = {
-        "source": "computed from public data/scenes.csv, data/videos.csv and data/environment.csv",
+        "source": "computed from public data/scenes.csv.gz, data/videos.csv.gz and data/environment.csv.gz",
         "definition": {
-            "duplicate_weighted": "scene weight = duration_seconds / number of video records sharing (block_id, source_video_id); videos without source_video_id keep weight 1",
-            "exclude_unmatched": "drop scenes whose video has an empty source_video_id",
+            "duplicate_weighted": "scene weight = duration_seconds / number of video records sharing (block_id, source_group); videos without source_group keep weight 1",
+            "exclude_unmatched": "drop scenes whose video has an empty source_group",
             "top80": "elements sorted by descending duration exposure; smallest prefix covering 80% of exposure",
         },
-        "videos_missing_source_video_id_by_classified_scene_count": {
+        "videos_missing_source_group_by_classified_scene_count": {
             "gt0": int((miss_class > 0).sum()),
             "eq0": int((miss_class <= 0).sum()),
             "all_missing_have_structured_scene": bool(miss_v.has_structured_scene.astype(str).str.lower().eq("true").all()),
@@ -174,7 +174,7 @@ def main() -> None:
             "top80_count_exclude_unmatched": k_ex,
             "unique_elements_base": n_base,
         },
-        "interpretation": "The 222 videos without source_video_id account for the 220 unmatched classified records plus 2 videos with zero classified scenes (0 scene rows); excluding 220 or 222 therefore produces the same summaries. Headline shares are unchanged at reported precision.",
+        "interpretation": "The 222 videos without source_group account for the 220 unmatched classified records plus 2 videos with zero classified scenes (0 scene rows); excluding 220 or 222 therefore produces the same summaries. Headline shares are unchanged at reported precision.",
     }
     (out / "duplicate_video_sensitivity_notes.json").write_text(
         json.dumps(notes, ensure_ascii=False, indent=2), encoding="utf-8")

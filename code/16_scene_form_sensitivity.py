@@ -55,11 +55,11 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
 
-    idtypes = {k: str for k in ["scene_id", "video_id", "block_id", "element_id", "source_video_id"]}
-    s = read("data/scenes.csv", dtype=idtypes)
-    e = read("data/environment.csv", dtype=idtypes)
+    idtypes = {k: str for k in ["scene_id", "video_id", "block_id", "element_id", "source_group"]}
+    s = read("data/scenes.csv.gz", dtype=idtypes)
+    e = read("data/environment.csv.gz", dtype=idtypes)
     blocks = read("data/blocks.csv", dtype=idtypes)
-    videos = read("data/videos.csv", dtype=idtypes)
+    videos = read("data/videos.csv.gz", dtype=idtypes)
     assert s.scene_id.is_unique and blocks.block_id.is_unique and videos.video_id.is_unique
     assert e.scene_id.isin(s.scene_id).all()
     assert not e.duplicated(["scene_id", "element_id"]).any()
@@ -73,7 +73,7 @@ def main() -> None:
     duration = s.duration_seconds.to_numpy(float)
     bc = s.block_id.to_numpy()
     pc = s.block_id.map(blocks.set_index("block_id").province).to_numpy()
-    source_series = s.video_id.map(videos.set_index("video_id").source_video_id)
+    source_series = s.video_id.map(videos.set_index("video_id").source_group)
     known_source = source_series.notna().to_numpy()
     src = source_series.fillna("unresolved:" + s.video_id).to_numpy()
     assert pd.notna(pc).all()

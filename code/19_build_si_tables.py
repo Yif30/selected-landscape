@@ -1,20 +1,4 @@
-"""Build public SI Tables S2-S6 support tables from archived / recomputed results.
-
-Table S1 is produced by 15_manual_review_summary.py from restricted review exports
-(aggregate only). Tables S2-S6 here are derived entirely from public repository
-tables:
-
-  TableS2  results/S2_scene_form_validation/summary.csv
-  TableS3  data/geography/geography_indicator_groups.csv
-  TableS4  results/geography/scale_comparison.csv (15 displayed outcomes of 63)
-  TableS5  results/geography/joint/joint_model_specs.json
-  TableS6  results/geography/joint/joint_candidate_univariate_vs_joint.csv
-
-Display formatting follows the SI: signed changes in percent with one decimal,
-q values to three decimals (four below 0.01) in Table S4, four decimals in Table S6,
-and Table S6 effects expressed with the outcome's display multiplier
-(100 for shares -> percentage points; 1 for Gini coefficients -> Gini units).
-"""
+"""Build Tables S2–S6 after estimation. Table S1 uses aggregate reviewer ratings."""
 from __future__ import annotations
 
 import argparse
@@ -200,7 +184,7 @@ def build_s4(out: Path) -> dict:
                 "first_above_baseline": {LAYER_COLS[k]: int(v) for k, v in pos.items()},
             },
             "source": "results/geography/scale_comparison.csv",
-            "note": "Value is prediction R2 relative to the control-only model (%); q is the global within-layer wild-bootstrap q. Full 63-outcome grid is in results/geography/scale_comparison.csv and figure_data/Fig4/Fig4a_scale_grid.csv."}
+            "note": "Value is prediction R2 relative to the control-only model (%); q is the global within-layer wild-bootstrap q. Full 63-outcome grid is in results/geography/scale_comparison.csv and figure_data/Fig4/scale_comparison.csv."}
 
 
 def build_s5(out: Path) -> dict:
@@ -297,7 +281,7 @@ def main() -> None:
             "TableS5_joint_model_candidates_summary": build_s5(out),
             "TableS6_joint_retained_and_reversed": build_s6(out),
         },
-        "note": "Table S1 is produced separately by code/15_manual_review_summary.py from restricted manual-review exports; only anonymous aggregates are redistributed.",
+        "note": "Table S1 contains aggregate reviewer ratings.",
     }
     (out / "SI_tables_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

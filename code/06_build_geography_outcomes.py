@@ -1,11 +1,4 @@
-"""Build the 69 block-level outcomes and controls from the public structured tables.
-
-This is the portable outcome-builder used for the multiscale analyses.  It
-rebuilds both the main Y table and the source-unique sensitivity table from
-data/scenes.csv, data/environment.csv, data/behaviors.csv, data/videos.csv and
-data/blocks.csv, checks them against the released Y tables when available,
-and writes generated copies under the active output directory.
-"""
+"""Build the main and source-unique block outcomes from the study tables."""
 from __future__ import annotations
 
 import json
@@ -14,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from common import environment
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(os.environ.get("LANDSCAPE_OUTPUT_DIR", str(ROOT))).resolve()
@@ -152,41 +146,15 @@ def make_outcomes(s, e, b, blocks):
     return out.reset_index(), pd.DataFrame(registry)
 
 
-def compare_to_selected(gen: pd.DataFrame, path: Path) -> dict:
-    if not path.exists():
-        return {"available": False}
-    ref = pd.read_csv(path, dtype={"block_id": str})
-    info = {"available": True, "shape_generated": list(gen.shape), "shape_selected": list(ref.shape),
-            "columns_identical": list(gen.columns) == list(ref.columns)}
-    if not info["columns_identical"]:
-        return info
-    bad = []
-    maxdiff = 0.0
-    for c in gen.columns:
-        if c == "block_id":
-            ok = gen[c].astype(str).equals(ref[c].astype(str))
-        else:
-            a = gen[c].astype(float).to_numpy(); b = ref[c].astype(float).to_numpy()
-            ok = np.allclose(a, b, rtol=1e-12, atol=1e-12, equal_nan=True)
-            if not ok:
-                bad.append(c)
-            elif np.isfinite(a).any():
-                maxdiff = max(maxdiff, float(np.nanmax(np.abs(a - b))))
-        if c != "block_id" and not ok and c not in bad:
-            bad.append(c)
-    info.update({"all_values_within_1e-12": len(bad) == 0, "mismatched_columns": bad, "max_abs_diff": maxdiff})
-    return info
-
-
 def main() -> None:
-    s = pd.read_csv(DATA / "scenes.csv", dtype={"scene_id": str, "video_id": str, "block_id": str})
-    v = pd.read_csv(DATA / "videos.csv", dtype={"video_id": str, "source_video_id": str, "block_id": str}, keep_default_na=False)
-    v["source_key"] = np.where(v.source_video_id.str.strip().ne(""), "source:" + v.source_video_id, "research:" + v.video_id)
+    s = pd.read_csv(DATA / "scenes.csv.gz", dtype={"scene_id": str, "video_id": str, "block_id": str})
+    v = pd.read_csv(DATA / "videos.csv.gz", dtype={"video_id": str, "source_group": str, "block_id": str}, keep_default_na=False)
+    v["source_key"] = np.where(v.source_group.str.strip().ne(""), "source:" + v.source_group, "research:" + v.video_id)
     s = s.merge(v[["video_id", "source_key"]], on="video_id", validate="many_to_one")
     blocks = pd.read_csv(DATA / "blocks.csv", dtype={"block_id": str})
     cols = ["scene_id", "block_id", "video_id", "source_key", "start_seconds", "duration_seconds"]
-    e = pd.read_csv(DATA / "environment.csv", dtype={"scene_id": str, "element_id": str}).merge(s[cols], on="scene_id", validate="many_to_one")
-    b = pd.read_csv(DATA / "behaviors.csv", dtype={"scene_id": str, "behavior_id": str}).merge(s[cols], on="scene_id", validate="many_to_one")
+    e = environment().merge(s[cols], on="scene_id", validate="many_to_one")
+    b = pd.read_csv(DATA / "behaviors.csv.gz", dtype={"scene_id": str}).merge(s[cols], on="scene_id", validate="many_to_one")
     out, registry = make_outcomes(s, e, b, blocks)
     shared = set(v.groupby("source_key").block_id.nunique().loc[lambda z: z > 1].index)
     alt, _ = make_outcomes(s[~s.source_key.isin(shared)], e[~e.source_key.isin(shared)], b[~b.source_key.isin(shared)], blocks)
@@ -205,6 +173,7 @@ def main() -> None:
         else:
             canonical.append(rr)
 
+    assert aliases == aliases_expected and len(canonical) == 63
     out_dir = OUT / "data/geography"
     out_dir.mkdir(parents=True, exist_ok=True)
     out.to_csv(out_dir / "Y_204.csv", index=False, encoding="utf-8-sig")
@@ -216,8 +185,6 @@ def main() -> None:
         "aliases_generated": aliases,
         "aliases_match_selected": aliases == aliases_expected,
         "source_unique_shared_source_keys": int(len(shared)),
-        "Y_main_vs_selected": compare_to_selected(out, DATA / "geography/Y_204.csv"),
-        "Y_source_unique_vs_selected": compare_to_selected(alt, DATA / "geography/Y_source_unique_204.csv"),
     }
     check_dir = OUT / "results/geography"
     check_dir.mkdir(parents=True, exist_ok=True)

@@ -1,8 +1,0 @@
-﻿Panel,Douyin video,Scene ID,Form,Start (s),End (s),Duration (s),Frame times (s),Coded elements,Roles and actions
-A,https://www.douyin.com/video/7480494917479828793,01340079-57.7,S2,57.7,60.1,2.4,"58.400, 59.700",门楼 / 红灯笼 / 青砖墙 / 石板路,Focal 漫游 / Background 漫游
-A,https://www.douyin.com/video/7480494917479828793,01340079-60.1,S2,60.1,63.6,3.5,"60.900, 62.200",灯笼长廊 / 青砖墙 / 卡通壁画 / 石板路,Background 漫游 / Background 打卡/摄影
-A,https://www.douyin.com/video/7480494917479828793,01340079-63.6,S2,63.6,67.0,3.4,"64.400, 65.800",灯笼长廊 / 青砖墙 / 彩色灯笼 / 石板路,Focal 漫游 / Background 漫游
-B,https://www.douyin.com/video/7480494917479828793,01340079-32.2,S1,32.2,38.1,5.9,37.300,水果 / 酸野 / 摊位 / 甘蔗 / 马蹄 / 彩色水果 / 传统小吃 / 砖墙,Background 饮食 / Background 强社交
-B,https://www.douyin.com/video/7480494917479828793,01340079-6.8,S2,6.8,11.0,4.2,8.800,灯笼 / 长廊 / 青砖墙 / 手工艺品 / 商铺 / 石板路,Background 漫游 / Background 功能性停留
-B,https://www.douyin.com/video/7480494917479828793,01340079-25.7,S3,25.7,32.2,6.5,26.200,牌楼 / 霓虹灯 / 装饰 / 红灯笼 / 星巴克 / 标志 / 石板路,Background 穿行
-B,https://www.douyin.com/video/7480494917479828793,01340079-22.0,S4,22.0,25.7,3.7,24.500,百货 / 麦当劳 / 标志 / 路灯,Background 穿行 / Background 购物/体验 / Background 漫游

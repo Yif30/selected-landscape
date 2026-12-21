@@ -30,7 +30,7 @@ def read(name: str, **kw) -> pd.DataFrame:
     kw.setdefault("encoding", "utf-8-sig")
     return pd.read_csv(
         geo_source_path(name),
-        dtype={"block_id": str, "video_id": str, "source_video_id": str, "scene_id": str},
+        dtype={"block_id": str, "video_id": str, "source_group": str, "scene_id": str},
         **kw,
     )
 
@@ -45,7 +45,7 @@ def read_result(name: str, **kw) -> pd.DataFrame:
     for base in ([OUT, ROOT] if OUT != ROOT else [ROOT]):
         p = base / "results/geography" / name
         if p.exists():
-            return pd.read_csv(p, dtype={"block_id": str, "video_id": str, "source_video_id": str, "scene_id": str}, **kw)
+            return pd.read_csv(p, dtype={"block_id": str, "video_id": str, "source_group": str, "scene_id": str}, **kw)
     raise FileNotFoundError(name)
 
 

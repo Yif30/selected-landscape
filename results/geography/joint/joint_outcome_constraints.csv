@@ -1,4 +1,0 @@
-﻿model_id,outcomes,n,min_row_sum,max_row_sum,max_abs_row_sum_minus_1,zeros,ones
-scenes,scene_S1|scene_S2|scene_S3|scene_S4,204,0.9999999999999997,1.0,3.3306690738754696e-16,1,0
-gini8,environment_gini|env_gini_1|env_gini_2|env_gini_3|env_gini_4|env_gini_5|env_gini_6|env_gini_7,204,4.676079433354976,6.594496042565975,5.594496042565975,0,0
-behavior12,focal_behavior_1|focal_behavior_2|focal_behavior_3|focal_behavior_4|focal_behavior_5|focal_behavior_6|background_behavior_1|background_behavior_2|background_behavior_3|background_behavior_4|background_behavior_5|background_behavior_6,204,1.999999999999999,2.0,1.0,0,0

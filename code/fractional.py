@@ -20,7 +20,7 @@ EPS = 1e-9
 def read_csv(path: Path, **kwargs) -> pd.DataFrame:
     return pd.read_csv(
         path,
-        dtype={"block_id": str, "video_id": str, "source_video_id": str},
+        dtype={"block_id": str, "video_id": str},
         **kwargs,
     )
 
@@ -630,4 +630,3 @@ def build_sample(
         "sample_block_ids": sample["block_id"].tolist(),
     }
     return sample, info
-

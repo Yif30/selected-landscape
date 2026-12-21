@@ -104,8 +104,8 @@ def main():
     ax.set(xlabel="Scenes per block and form",ylabel="Mean pairwise Jaccard");ax.legend()
     store(fig,"Fig1e_rarefaction",out)
     d=frame("Fig2","Fig2a_category_curve_samples");g=frame("Fig2","Fig2a_category_gini_h80")
-    overall=read("results/element_exposure_ranking.csv").sort_values("rank")
-    concentration=json.loads(source_path("results/environment_concentration.json").read_text(encoding="utf-8"))
+    overall=read("figure_data/Fig2/Fig2a_overall_curve.csv.gz")
+    concentration=json.loads(source_path("figure_data/Fig2/Fig2a_totals.json").read_text(encoding="utf-8"))
     all_gini=float(concentration["global_gini"])
     fig,axes=plt.subplots(3,3,figsize=(11,9));axes_flat=axes.ravel()
     for category,color,ax in zip(CATEGORIES,CC,axes_flat[:7]):

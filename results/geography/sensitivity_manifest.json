@@ -1,8 +1,0 @@
-{
-  "primary_supported": 197,
-  "priority": 84,
-  "sensitivity_models": 7891,
-  "wild_bootstrap_checks": 197,
-  "wild_draws_each": 9999,
-  "secondary_checks_not_new_independent_discoveries": true
-}

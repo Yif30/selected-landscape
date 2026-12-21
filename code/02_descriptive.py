@@ -32,6 +32,7 @@ def main():
     save(scene_pairs,"figure_data/Fig1/Fig1b_province_scene_tvd_all_pairs.csv")
     save(edges(scene_pairs,nearest=2,farthest=2),"figure_data/Fig1/Fig1b_province_extreme_edges.csv")
     ranking=rank(e);save(ranking,"results/element_exposure_ranking.csv")
+    save(ranking[["element_share","cum_exposure_share"]],"figure_data/Fig2/Fig2a_overall_curve.csv.gz")
     hn=n_features(ranking,.8);heads=set(ranking.head(hn).element_id)
     curve=pd.DataFrame({"cumulative_exposure":np.linspace(0,1,201)})
     curve["n_features"]=[n_features(ranking,q) for q in curve.cumulative_exposure]
@@ -125,6 +126,6 @@ def main():
     nodes3["focal_media_share"]=nodes3.province.map(province_media)
     save(nodes3,"figure_data/Fig3/Fig3d_province_nodes.csv")
     scientific={"environment_vocabulary":len(ranking),"environment_exposure_seconds":e.duration_seconds.sum(),"global_gini":gini(ranking.duration),"head80_elements":hn,"head80_vocabulary_share":hn/len(ranking),"head80_exposure_share":ranking.iloc[hn-1].cum_exposure_share}
-    output_path("results/environment_concentration.json").write_text(json.dumps(scientific,indent=2),encoding="utf-8")
+    output_path("figure_data/Fig2/Fig2a_totals.json").write_text(json.dumps(scientific,indent=2),encoding="utf-8")
     print("Duration-weighted descriptive estimates completed.",flush=True)
 if __name__=="__main__":main()

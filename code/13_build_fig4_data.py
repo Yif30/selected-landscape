@@ -1,15 +1,4 @@
-"""Build the final plotting tables for Fig. 4 from public repository inputs.
-
-Panels:
-  a  scale-comparison grid (189 outcome x layer estimates) + outcome coverage
-  b  candidate-level univariate vs joint model comparison (75 candidates)
-  c  same-sample linear decomposition of two role-function outcomes into
-     six focal / background behaviour components (80 net effects, 320 parts)
-
-All behaviour components are computed from the final public ``data/behaviors.csv``
-and ``data/scenes.csv``; no internal provisional candidate table is read.
-"""
-
+"""Build Fig. 4a associations, Fig. 4b components and the Table S4 scale grid."""
 from __future__ import annotations
 
 import hashlib
@@ -112,7 +101,7 @@ def main() -> None:
     if missing:
         raise AssertionError(f"scale grid missing columns: {missing}")
     grid = grid[desired_order]
-    grid.to_csv(fig4 / "Fig4a_scale_grid.csv", index=False, encoding="utf-8-sig")
+    grid.to_csv(fig4 / "scale_comparison.csv", index=False, encoding="utf-8-sig")
 
     scale_ok = set(scale["outcome"].unique())
     cov_rows = []
@@ -136,7 +125,7 @@ def main() -> None:
     cov = pd.DataFrame(cov_rows)
     cov.to_csv(fig4 / "Fig4_outcome_coverage.csv", index=False, encoding="utf-8-sig")
 
-    # ---- panel b: 75 candidate pairs with display status ----
+    # ---- Fig. 4a: 75 candidate pairs with display status ----
     cand = read_result("joint/joint_candidate_univariate_vs_joint.csv", keep_default_na=False)
     same = np.sign(pd.to_numeric(cand["ame_joint"], errors="coerce")) == np.sign(
         pd.to_numeric(cand["ame_uni"], errors="coerce")
@@ -147,18 +136,18 @@ def main() -> None:
         ["Retained", "Significant reversal", "Nonsignificant reversal"],
         default="Nonsignificant same direction",
     )
-    cand.to_csv(fig4 / "Fig4b_candidates.csv", index=False, encoding="utf-8-sig")
+    cand.to_csv(fig4 / "Fig4a_associations.csv", index=False, encoding="utf-8-sig")
 
-    # ---- panel c: same-sample linear decomposition ----
+    # ---- Fig. 4b: same-sample linear decomposition ----
     d = x.merge(y, on="block_id", validate="one_to_one").set_index("block_id")
     scenes = pd.read_csv(
-        ROOT / "data/scenes.csv",
+        ROOT / "data/scenes.csv.gz",
         usecols=["scene_id", "block_id", "duration_seconds"],
         dtype={"scene_id": str, "block_id": str, "video_id": str},
     )
     beh = pd.read_csv(
-        ROOT / "data/behaviors.csv",
-        dtype={"behavior_id": str, "scene_id": str, "role": str, "behavior_subtype": str, "function": str},
+        ROOT / "data/behaviors.csv.gz",
+        dtype={"scene_id": str, "role": str, "behavior_subtype": str, "function": str},
         keep_default_na=False,
     )
     beh = beh[beh["role"].eq("focal")].copy()
@@ -270,9 +259,9 @@ def main() -> None:
     comps = pd.DataFrame(rows)
     net = pd.DataFrame(nets)
     audit_df = pd.DataFrame(audit)
-    comps.to_csv(fig4 / "Fig4d_behavior_components.csv", index=False, encoding="utf-8-sig")
-    net.to_csv(fig4 / "Fig4c_net_effects.csv", index=False, encoding="utf-8-sig")
-    audit_df.to_csv(fig4 / "Fig4e_sample_audit.csv", index=False, encoding="utf-8-sig")
+    comps.to_csv(fig4 / "Fig4b_components.csv", index=False, encoding="utf-8-sig")
+    net.to_csv(fig4 / "Fig4b_net_effects.csv", index=False, encoding="utf-8-sig")
+    audit_df.to_csv(fig4 / "sample_audit.csv", index=False, encoding="utf-8-sig")
 
     # ---- data-driven summary and consistency checks ----
     add_err = float(
@@ -322,8 +311,8 @@ def main() -> None:
             "source_scene_rows": int(len(scenes)),
         },
         "inputs": {
-            "behaviors": "data/behaviors.csv",
-            "scenes": "data/scenes.csv",
+            "behaviors": "data/behaviors.csv.gz",
+            "scenes": "data/scenes.csv.gz",
             "scale_comparison": "results/geography/scale_comparison.csv",
             "single_indicator_all": "results/geography/single_indicator_all.csv",
             "morphology_contrasts": "results/geography/morphology_contrasts.csv",
