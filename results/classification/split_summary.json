@@ -1,0 +1,100 @@
+{
+  "seed": 20261218,
+  "contradiction": {
+    "clean_existing_records": 339682,
+    "same_role_text_groups": 280803,
+    "same_role_contradictory_groups": 3621,
+    "records_in_same_role_contradictory_groups_dropped": 20762,
+    "any_role_text_groups": 280128,
+    "any_role_contradictory_text_groups": 3692,
+    "records_in_any_role_contradictory_texts_info": 21517
+  },
+  "blind_leak_removal": {
+    "removed_blind_source_group_records": 7088,
+    "removed_blind_video_records": 5989,
+    "removed_blind_scene_records": 369,
+    "removed_blind_exact_text_records": 80
+  },
+  "available_records": 311752,
+  "available_unique_role_text": 271650,
+  "available_unique_text": 271211,
+  "split_records": {
+    "train": 216015,
+    "val": 51182,
+    "test": 44555
+  },
+  "split_source_groups": {
+    "train": 26541,
+    "val": 3988,
+    "test": 5614
+  },
+  "split_videos": {
+    "train": 29103,
+    "val": 4561,
+    "test": 6132
+  },
+  "split_role": {
+    "train": {
+      "focal": 158888,
+      "background": 57127
+    },
+    "val": {
+      "focal": 34254,
+      "background": 16928
+    },
+    "test": {
+      "focal": 33113,
+      "background": 11442
+    }
+  },
+  "split_scene_form": {
+    "train": {
+      "S2": 158283,
+      "S1": 33179,
+      "S4": 12961,
+      "S3": 11592
+    },
+    "val": {
+      "S2": 36923,
+      "S1": 8757,
+      "S3": 2783,
+      "S4": 2719
+    },
+    "test": {
+      "S2": 32283,
+      "S1": 6830,
+      "S4": 2923,
+      "S3": 2519
+    }
+  },
+  "overlap_checks_zero": {
+    "train_val_source_groups": 0,
+    "train_val_video_ids": 0,
+    "train_val_exact_texts": 0,
+    "train_test_source_groups": 0,
+    "train_test_video_ids": 0,
+    "train_test_exact_texts": 0,
+    "val_test_source_groups": 0,
+    "val_test_video_ids": 0,
+    "val_test_exact_texts": 0
+  },
+  "crosswalk_pairs_total": 265,
+  "label_pairs_with_training_examples": 255,
+  "label_pairs_zero_examples": [
+    "1|展示自己",
+    "3|化妆",
+    "3|喂锦鲤",
+    "3|宗教活动",
+    "3|操作设备",
+    "3|照顾盆栽",
+    "3|观察餐车",
+    "6|弱社交",
+    "6|打卡/摄影",
+    "6|观光火车"
+  ],
+  "label_pairs_lt5": 174,
+  "label_pairs_ge20": 43,
+  "multi_action_records": 14267,
+  "multi_action_share": 0.04576394056814391,
+  "note": "Training data from clean existing old role labels; TF-IDF feature uses only action text. Contradictory same-role exact-text label groups excluded from definite training. Blind-400 source/video/text leakage removed. Raw text stored locally only. Raw text and record-level training data are not redistributed."
+}

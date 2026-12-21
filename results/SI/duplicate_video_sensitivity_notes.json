@@ -1,0 +1,37 @@
+{
+  "source": "computed from public data/scenes.csv, data/videos.csv and data/environment.csv",
+  "definition": {
+    "duplicate_weighted": "scene weight = duration_seconds / number of video records sharing (block_id, source_video_id); videos without source_video_id keep weight 1",
+    "exclude_unmatched": "drop scenes whose video has an empty source_video_id",
+    "top80": "elements sorted by descending duration exposure; smallest prefix covering 80% of exposure"
+  },
+  "videos_missing_source_video_id_by_classified_scene_count": {
+    "gt0": 220,
+    "eq0": 2,
+    "all_missing_have_structured_scene": true,
+    "all_missing_in_retrieval_index_false": true,
+    "missing_source_scene_rows": 0
+  },
+  "duplicate_group_size_distribution_video_rows": {
+    "1": 38022,
+    "2": 3519,
+    "3": 166,
+    "4": 6
+  },
+  "duplicate_group_size_distribution_groups": {
+    "1": 38022,
+    "2": 3519,
+    "3": 166,
+    "4": 6
+  },
+  "key_values": {
+    "s2_share_pct_base": 67.1301702052271,
+    "s2_share_pct_duplicate_weighted": 67.19147734514794,
+    "s2_share_pct_exclude_unmatched": 67.06604061038217,
+    "top80_count_base": 1623,
+    "top80_count_duplicate_weighted": 1616,
+    "top80_count_exclude_unmatched": 1624,
+    "unique_elements_base": 42874
+  },
+  "interpretation": "The 222 videos without source_video_id account for the 220 unmatched classified records plus 2 videos with zero classified scenes (0 scene rows); excluding 220 or 222 therefore produces the same summaries. Headline shares are unchanged at reported precision."
+}

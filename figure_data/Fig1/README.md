@@ -10,6 +10,8 @@ CSV 使用带 BOM 的 UTF-8 编码。时长单位为秒，比例为 0–1，经�
 
 投影定义：+proj=aea +lat_1=25 +lat_2=47 +lat_0=0 +lon_0=105 +ellps=GRS80 +units=m +no_defs，来源坐标为 EPSG:4326。
 
+绘图说明：Fig1b 省际展示连线使用与省级节点表一致的街区均值坐标（`Fig2c_province_nodes.csv`，其坐标与 `Fig1b_projected_blocks.csv` 按省聚合结果一致），相似与相异连线分别采用橙、蓝图注色；Fig1c 的显示标签使用与投稿图一致的英文名，CSV 仍保留原始中文 `element` 键值。这些输出是定量复现图，不是投稿版页级排版。
+
 ## 文件内容
 
 | 文件 | 用途与内容 | 形式 |

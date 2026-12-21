@@ -162,5 +162,5 @@ def main():
     representation(s,X,r,pools,eligible)
     rare=rarefaction(s,X,pools,availability)
     cls=classifier(s,X,r,block,code,pools,eligible)
-    (ROOT/"results/resampling_design.json").write_text(json.dumps({"classifier":cls,"rarefaction":rare},indent=2),encoding="utf-8")
+    output_path("results/resampling_design.json").write_text(json.dumps({"classifier":cls,"rarefaction":rare},indent=2),encoding="utf-8")
 if __name__=="__main__":main()

@@ -2,21 +2,33 @@
 from pathlib import Path
 from itertools import combinations
 import json
+import os
 import numpy as np
 import pandas as pd
 from scipy.sparse import coo_matrix
 
 ROOT=Path(__file__).resolve().parents[1]
+OUT=Path(os.environ.get("LANDSCAPE_OUTPUT_DIR",str(ROOT))).resolve()
 SCENES=["S1","S2","S3","S4"]
 CATEGORIES=["Architecture","Natural features","Street infrastructure","Landscape decoration","Commercial signage","Consumption interfaces","Display facilities"]
 BEHAVIORS=["Digital production","Performance","Consumption","Social interaction","Rest","Movement"]
 CONFIG=json.loads((ROOT/"config/analysis.json").read_text(encoding="utf-8"))
+def source_path(path):
+    """Inputs not produced in the run directory fall back to the repository root."""
+    path=Path(path)
+    candidate=OUT/path
+    return candidate if (OUT!=ROOT and candidate.exists()) else ROOT/path
+
 def read(path,**kw):
-    return pd.read_csv(ROOT/path,encoding="utf-8-sig",**kw)
-def save(df,path,index=False):
-    target=ROOT/path
+    return pd.read_csv(source_path(path),encoding="utf-8-sig",**kw)
+
+def output_path(path):
+    target=OUT/Path(path)
     target.parent.mkdir(parents=True,exist_ok=True)
-    df.to_csv(target,index=index,encoding="utf-8-sig")
+    return target
+
+def save(df,path,index=False):
+    df.to_csv(output_path(path),index=index,encoding="utf-8-sig")
 def load():
     s=read("data/scenes.csv",dtype={"scene_id":str,"video_id":str,"block_id":str})
     e=read("data/environment.csv",dtype={"scene_id":str,"element_id":str})

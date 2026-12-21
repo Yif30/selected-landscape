@@ -1,6 +1,6 @@
 # 分类及字段字典
 
-本目录定义最终投稿版的分类、核心数据字段、物理环境词项、二级行为功能及转移状态。CSV 使用带 BOM 的 UTF-8 编码。
+本目录定义最终投稿版的分类、核心数据与地理分析字段、物理环境词项、二级行为功能及转移状态。CSV 使用带 BOM 的 UTF-8 编码。
 
 环境元素字典提供 42,874 个词项的固定归属，环境表通过 element_id 连接该字典。功能映射表包含 265 个 (behavior_code, behavior_subtype) 组合；同名二级行为在不同一级代码下分别匹配，一级行为代码不能独立决定功能。二级标签保留中文原文。
 
@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | [behavior_subtype_function.csv](behavior_subtype_function.csv) | 完整行为功能映射表，包含 265 个一级行为代码与二级标签组合。功能由复合键匹配确定。 | CSV 表格 |
 | [classification_codebook.csv](classification_codebook.csv) | 投稿版分类定义，涵盖四类场景、七类环境、六类行为、两类人物角色和两类行为功能。 | CSV 表格 |
-| [data_fields.csv](data_fields.csv) | 核心 CSV 数据表的字段字典，记录逻辑类型、单位和定义。 | CSV 表格 |
+| [data_fields.csv](data_fields.csv) | 公开 CSV 数据表的字段字典，记录逻辑类型、单位和定义；覆盖核心行为表、来源表、地理指标/结局元数据及 `X_204`、`X_408`、`Y_204`、`Y_source_unique_204` 的全部字段。 | CSV 表格 |
 | [element_dictionary.csv](element_dictionary.csv) | 最终物理环境词项字典，连接元素编号、中文名称及七类环境归属。 | CSV 表格 |
 | [transition_states.csv](transition_states.csv) | 行为转移状态编码规则。行为 1、2 按两类功能拆分，行为 3–6 合并为一级代码，共八个状态。转移图再汇总为六类行为。表内编码规则不表示每个组合均在观察数据中出现。 | CSV 表格 |
 | [README.md](README.md) | 目录用途、文件关系和字段定义 | Markdown 文本 |
@@ -34,7 +34,7 @@
 
 ## data_fields.csv
 
-核心 CSV 数据表的字段字典，记录逻辑类型、单位和定义。
+公开 CSV 数据表的字段字典，记录逻辑类型、单位和定义；覆盖 `blocks.csv`、`videos.csv`、`scenes.csv`、`environment.csv`、`behaviors.csv`、`behavior_sources.csv.gz`、`geography_indicators.csv`、`geography_outcomes.csv`、`geography_indicator_groups.csv`、`X_204.csv`、`X_408.csv`、`Y_204.csv` 与 `Y_source_unique_204.csv`。`data/geography/scale_protocol.json` 与 `statistical_duplicate_resolution.json` 的规则说明见 [data/geography/README.md](../data/geography/README.md)。
 
 每行单位：文件与字段。
 

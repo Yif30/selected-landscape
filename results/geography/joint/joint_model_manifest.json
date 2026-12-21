@@ -1,0 +1,155 @@
+{
+  "created": "2026-12-21T07:35:55.778779+00:00",
+  "seed": 20261124,
+  "models": 3,
+  "equations_total": 24,
+  "candidate_pairs": 75,
+  "retained_pairs": 6,
+  "standardization": "Numeric X standardized within each model's common complete-case sample using the population SD (ddof=0); outcomes and video-count controls are unchanged. One-unit coefficients and AMEs therefore refer to a one-SD increase in X.",
+  "status_counts": {
+    "保留": 6,
+    "不保留—衰减": 50,
+    "不保留—反转": 19,
+    "不可估计": 0
+  },
+  "sign_reversal_pairs": 19,
+  "all_equations_converged": true,
+  "runtime_seconds": 0.19907402992248535,
+  "inputs": {
+    "X_204": {
+      "filename": "X_204.csv",
+      "sha256": "7d315e94c5b6015bfa72ac4a23695e56d28f3897b6b4140ddce498a4f08bace8"
+    },
+    "Y_204": {
+      "filename": "Y_204.csv",
+      "sha256": "47f5b37db5dd003f31c738bf1a405db5307d3ed86da9203ff389385ce5a4c357"
+    },
+    "geography_indicators": {
+      "filename": "geography_indicators.csv",
+      "sha256": "b82e55df7a90ac3febb27ca924b98c760d9466488be2311655dfc2a5beba1e3f"
+    },
+    "geography_outcomes": {
+      "filename": "geography_outcomes.csv",
+      "sha256": "13d2462ddc4ecc7b4ce753888e142d87f1e0722c65ee714352b957ad1724ff97"
+    },
+    "joint_model_specs": {
+      "filename": "joint_model_specs.json",
+      "sha256": "dcfd27b2306c3206e2343b6634a32a6ed34196b96f2a761cb2d4c97b8a43613f"
+    },
+    "joint_candidates_main": {
+      "filename": "joint_candidates_main.csv",
+      "sha256": "1ec5390c391450d24c71e14d14eea55db68c684944b9a0a65043bf45cbe812c9"
+    },
+    "joint_sample_scenes": {
+      "filename": "joint_sample_scenes.csv",
+      "sha256": "b5b466e7eec443534ce9ec427a5e47691ee3b47099c3336ed7e8f90b3b50ce33"
+    },
+    "joint_sample_gini8": {
+      "filename": "joint_sample_gini8.csv",
+      "sha256": "0b915bcf2c738d60d0cdf088d268ed3309492a65936664259d61fa0c50418a9a"
+    },
+    "joint_sample_behavior12": {
+      "filename": "joint_sample_behavior12.csv",
+      "sha256": "f276680a2bba7ed649281fe880393494fc1198c0e290d5cf82d6d73f4d89acc4"
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1"
+  },
+  "run_parameters": {
+    "family": "fractional_logit_bernoulli_quasi_likelihood",
+    "link": "logit",
+    "max_iter": 250,
+    "tolerance": 1e-09,
+    "covariance": "province_clustered_CR1_stacked_equations",
+    "coefficient_df": "G_minus_1",
+    "standardization": "common_sample_population_sd_ddof0"
+  },
+  "model_overview": [
+    {
+      "n_terms": 60,
+      "wald": null,
+      "df_num": 0,
+      "rank": 0,
+      "f": null,
+      "p": null,
+      "overall_test_status": "not_estimable: coefficients exceed province clusters",
+      "model_id": "scenes",
+      "model_label": "S1–S4 场景份额",
+      "equations_p_lt_05": 4,
+      "equations_tested": 4,
+      "min_equation_p": 4.050932875363868e-14,
+      "model_signal_bonferroni_p": 1.6203731501455472e-13,
+      "q_model_global": null,
+      "q_model_signal_bonferroni": 2.430559725218321e-13,
+      "保留": 3,
+      "不保留—衰减": 10,
+      "不保留—反转": 5,
+      "不可估计": 0,
+      "max_abs_deviation": 0.10218556240293997,
+      "n": 168,
+      "provinces": 30,
+      "equations": 4,
+      "terms": 15,
+      "candidate_pairs": 18
+    },
+    {
+      "n_terms": 64,
+      "wald": null,
+      "df_num": 0,
+      "rank": 0,
+      "f": null,
+      "p": null,
+      "overall_test_status": "not_estimable: coefficients exceed province clusters",
+      "model_id": "gini8",
+      "model_label": "总体与七类要素曝光 Gini",
+      "equations_p_lt_05": 6,
+      "equations_tested": 8,
+      "min_equation_p": 1.6757875084023098e-08,
+      "model_signal_bonferroni_p": 1.3406300067218478e-07,
+      "q_model_global": null,
+      "q_model_signal_bonferroni": 1.3406300067218478e-07,
+      "保留": 3,
+      "不保留—衰减": 4,
+      "不保留—反转": 1,
+      "不可估计": 0,
+      "max_abs_deviation": null,
+      "n": 187,
+      "provinces": 30,
+      "equations": 8,
+      "terms": 8,
+      "candidate_pairs": 8
+    },
+    {
+      "n_terms": 252,
+      "wald": null,
+      "df_num": 0,
+      "rank": 0,
+      "f": null,
+      "p": null,
+      "overall_test_status": "not_estimable: coefficients exceed province clusters",
+      "model_id": "behavior12",
+      "model_label": "焦点与背景人物十二类行为份额",
+      "equations_p_lt_05": 11,
+      "equations_tested": 12,
+      "min_equation_p": 8.051662536437332e-20,
+      "model_signal_bonferroni_p": 9.661995043724797e-19,
+      "q_model_global": null,
+      "q_model_signal_bonferroni": 2.8985985131174392e-18,
+      "保留": 0,
+      "不保留—衰减": 36,
+      "不保留—反转": 13,
+      "不可估计": 0,
+      "max_abs_deviation": 0.22259162600780313,
+      "n": 165,
+      "provinces": 30,
+      "equations": 12,
+      "terms": 21,
+      "candidate_pairs": 49
+    }
+  ]
+}

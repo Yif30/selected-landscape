@@ -125,6 +125,6 @@ def main():
     nodes3["focal_media_share"]=nodes3.province.map(province_media)
     save(nodes3,"figure_data/Fig3/Fig3d_province_nodes.csv")
     scientific={"environment_vocabulary":len(ranking),"environment_exposure_seconds":e.duration_seconds.sum(),"global_gini":gini(ranking.duration),"head80_elements":hn,"head80_vocabulary_share":hn/len(ranking),"head80_exposure_share":ranking.iloc[hn-1].cum_exposure_share}
-    (ROOT/"results/environment_concentration.json").write_text(json.dumps(scientific,indent=2),encoding="utf-8")
+    output_path("results/environment_concentration.json").write_text(json.dumps(scientific,indent=2),encoding="utf-8")
     print("Duration-weighted descriptive estimates completed.",flush=True)
 if __name__=="__main__":main()

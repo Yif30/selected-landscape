@@ -1,0 +1,108 @@
+{
+  "created": "2026-11-20T06:47:54.998798+00:00",
+  "exploratory_prior_results_known": true,
+  "steps": [
+    "X三尺度分类与指标元数据",
+    "原文Y定义、分母和重复口径",
+    "三个并列尺度模型与逐X公式",
+    "整层及全部X×Y完整结果",
+    "按预先规则筛选并解释",
+    "预期存在但未支持的对应及未能检验项目"
+  ],
+  "group_models": "Three parallel models: controls+nearby vector; controls+city vector; controls+province vector. Do not sum indicators or fit all three levels as the primary model",
+  "core": {
+    "邻近环境": [
+      "log_density",
+      "diversity",
+      "commercial_share",
+      "tourism_share",
+      "impervious_share",
+      "water_share",
+      "vegetation_water_share",
+      "log_junction_density",
+      "pedestrian_length_share",
+      "log_nightlight",
+      "building_coverage",
+      "log_median_building_area",
+      "median_compactness",
+      "orientation_coherence4",
+      "log_area_heterogeneity",
+      "log_building_density",
+      "median_elongation",
+      "log_nearest_centroid_distance",
+      "elevation_relief_m",
+      "mean_slope_deg",
+      "mean_elevation_m",
+      "brand_share"
+    ],
+    "城市背景": [
+      "city_log_gdp_pc",
+      "city_log_population",
+      "city_secondary_share",
+      "city_tertiary_share",
+      "city_urban_share"
+    ],
+    "省级背景": [
+      "prov_log_gdp_pc",
+      "prov_log_population",
+      "prov_secondary_share",
+      "prov_tertiary_share",
+      "prov_urban_share",
+      "prov_log_income_pc"
+    ]
+  },
+  "group_cohort": "For each canonical Y, same complete sample across the three core vectors; n>=100,G>=20",
+  "group_strength": "partial multiple correlation, adjustedR2 and province-heldout prediction gain; rank prediction first, not p-value",
+  "group_inference": "restricted province wild bootstrap9999 using HC2 null residuals and partialR2 statistic; BH across all distinct Y×3 layer tests",
+  "group_prediction": "Ridge with unpenalized video controls; lambda[0,.1,1,10,100,1000]; outer leaveoneprovinceout, inner5province-grouped folds; every preprocessing fit in training only; compare to same heldout video-control baseline",
+  "individual": "One X at a time + corresponding video controls; preserve categorical-factor2df test; own available sample and separate same-core-cohort version",
+  "individual_quantities": [
+    "partial_Pearson_r",
+    "standardized_beta_in_Y_SD",
+    "raw_Y_effect_per_X_SD",
+    "province_cluster_CR1_t_Gminus1_CI",
+    "p",
+    "global_BH",
+    "within_X_BH",
+    "within_Y_BH",
+    "same_X_leaveprovinceout_prediction"
+  ],
+  "individual_multiplicity": "Own-available single-indicator models form one global primary family across all distinct Y and X; common-cohort family separate; no repeated Y aliases count twice",
+  "stability": [
+    "1km local check",
+    "sourceunique_Y",
+    "provinceFE for local/city",
+    "province_equal",
+    "within_family_joint_models",
+    "small_fixed_crossscale_controls",
+    "leaveprovinceout_sign"
+  ],
+  "family_joint": "Only related constructs within same predeclared family; never all geographicXs at once. Within-economic joint usesGDPpc+population or income+population; no arithmetic GDPtotal+GDPpc+population triple",
+  "crossscale_controls": {
+    "邻近环境": [
+      "city_log_gdp_pc",
+      "city_log_population",
+      "prov_urban_share"
+    ],
+    "城市背景": [
+      "log_density",
+      "building_coverage",
+      "prov_log_gdp_pc"
+    ],
+    "省级背景": [
+      "log_density",
+      "building_coverage",
+      "city_log_gdp_pc"
+    ]
+  },
+  "highlight": "q_global<.05 primary association; prioritize if effect direction survives family and small-crossscale adjustment, sourceunique and applicable1km checks, >=90%LOO_sign and positive province-heldout predictive gain; distinguish failures without dropping rows",
+  "missing": "No zero/mean imputation; news unknown not0; unsupported source properties unestimated",
+  "Y_aliases": {
+    "focal_daily_4": "focal_behavior_4",
+    "focal_daily_5": "focal_behavior_5",
+    "focal_daily_6": "focal_behavior_6",
+    "background_daily_3": "background_behavior_3",
+    "background_daily_4": "background_behavior_4",
+    "background_daily_5": "background_behavior_5"
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "model_name": "local_char_tfidf_ovr_logistic_v0",
+  "role_in_analysis": "Text-only multi-label model used to backfill action labels for candidate role descriptions that lacked usable existing labels; prior coding retained where available. Not a vision model and not used for the 500-item Qwen4-Max comparison.",
+  "text_preprocessing": {
+    "unicode_normalization": "NFKC",
+    "whitespace": "collapse runs of whitespace to a single ASCII space and strip leading/trailing whitespace",
+    "code_function": "code/behavior_classifier.py::normalize_text",
+    "applied_to": "both training and prediction before vectorization"
+  },
+  "features": {
+    "vectorizer": "TfidfVectorizer",
+    "analyzer": "char",
+    "ngram_range": [
+      1,
+      4
+    ],
+    "min_df": 2,
+    "max_features": 60000,
+    "sublinear_tf": true,
+    "lowercase": false,
+    "dtype": "float32",
+    "input": "normalized action text only (no role, scene, block, or code features)"
+  },
+  "classifier": {
+    "type": "One-vs-rest LogisticRegression",
+    "solver": "liblinear",
+    "C": 2.0,
+    "max_iter": 100,
+    "tol": 0.001,
+    "random_state": 20261218,
+    "min_positive_examples_to_fit": 2,
+    "fit_rule": "a label pair is fitted only when the training split has at least 2 positive rows; otherwise no model is fitted for that pair"
+  },
+  "labels": {
+    "universe": "265 (behavior_code, behavior_subtype) pairs from dictionaries/behavior_subtype_function.csv",
+    "labels_total_crosswalk": 265,
+    "labels_with_model_fitted": 125,
+    "labels_not_fitted_lt2_positive": 140,
+    "function_rule": "function is assigned from the frozen crosswalk by the exact (behavior_code, behavior_subtype) pair; no label above threshold yields status 信息不足待核验 with no forced action"
+  },
+  "threshold": {
+    "chosen": 0.3,
+    "validation_grid": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6
+    ],
+    "selection": "chosen on the validation split from the recorded grid; multi-label prediction keeps every label with probability >= threshold",
+    "grid_file": "results/classification/threshold_grid_validation.csv"
+  },
+  "training_and_split": {
+    "seed": 20261218,
+    "contradiction_handling": {
+      "clean_existing_records": 339682,
+      "same_role_text_groups": 280803,
+      "same_role_contradictory_groups": 3621,
+      "records_in_same_role_contradictory_groups_dropped": 20762,
+      "any_role_text_groups": 280128,
+      "any_role_contradictory_text_groups": 3692,
+      "records_in_any_role_contradictory_texts_info": 21517
+    },
+    "blind_400_leakage_removal": {
+      "removed_blind_source_group_records": 7088,
+      "removed_blind_video_records": 5989,
+      "removed_blind_scene_records": 369,
+      "removed_blind_exact_text_records": 80
+    },
+    "available_records": 311752,
+    "available_unique_role_text": 271650,
+    "available_unique_text": 271211,
+    "split_records": {
+      "train": 216015,
+      "val": 51182,
+      "test": 44555
+    },
+    "split_source_groups": {
+      "train": 26541,
+      "val": 3988,
+      "test": 5614
+    },
+    "split_videos": {
+      "train": 29103,
+      "val": 4561,
+      "test": 6132
+    },
+    "split_role": {
+      "train": {
+        "focal": 158888,
+        "background": 57127
+      },
+      "val": {
+        "focal": 34254,
+        "background": 16928
+      },
+      "test": {
+        "focal": 33113,
+        "background": 11442
+      }
+    },
+    "split_scene_form": {
+      "train": {
+        "S2": 158283,
+        "S1": 33179,
+        "S4": 12961,
+        "S3": 11592
+      },
+      "val": {
+        "S2": 36923,
+        "S1": 8757,
+        "S3": 2783,
+        "S4": 2719
+      },
+      "test": {
+        "S2": 32283,
+        "S1": 6830,
+        "S4": 2923,
+        "S3": 2519
+      }
+    },
+    "overlap_checks_zero": {
+      "train_val_source_groups": 0,
+      "train_val_video_ids": 0,
+      "train_val_exact_texts": 0,
+      "train_test_source_groups": 0,
+      "train_test_video_ids": 0,
+      "train_test_exact_texts": 0,
+      "val_test_source_groups": 0,
+      "val_test_video_ids": 0,
+      "val_test_exact_texts": 0
+    },
+    "crosswalk_pairs_total": 265,
+    "label_pairs_with_training_examples": 255,
+    "label_pairs_zero_examples": [
+      "1|展示自己",
+      "3|化妆",
+      "3|喂锦鲤",
+      "3|宗教活动",
+      "3|操作设备",
+      "3|照顾盆栽",
+      "3|观察餐车",
+      "6|弱社交",
+      "6|打卡/摄影",
+      "6|观光火车"
+    ],
+    "label_pairs_lt5": 174,
+    "label_pairs_ge20": 43,
+    "multi_action_records": 14267,
+    "multi_action_share": 0.04576394056814391,
+    "grouping": "source groups use source_video_id when present, else research video_id; train/val/test assigned by connected components sharing an exact normalized text, so no source group, video, or exact text crosses splits; blind-400 source/video/scene/text leakage removed before splitting",
+    "full_record_table_redistributed": false,
+    "note": "Record-level text and split assignments are local only; only aggregate summaries are published."
+  },
+  "evaluation_for_reference": {
+    "reference": "existing old labels on held-out old-coded role rows (agreement, not human ground truth)",
+    "validation_pair_level": {
+      "n": 51182,
+      "exact_match": 0.5236411238325974,
+      "micro_precision": 0.6618112620015569,
+      "micro_recall": 0.7144511261345385,
+      "micro_f1": 0.6871244982083682,
+      "macro_precision": 0.11429104303221287,
+      "macro_recall": 0.1104944778582662,
+      "macro_f1": 0.10729028760024231,
+      "labels_with_support_or_pred": 110,
+      "multi_action_true_n": 2038,
+      "multi_action_all_true_recalled_rate": 0.28655544651619236,
+      "multi_action_any_true_recalled_rate": 0.8935230618253189,
+      "predicted_extra_actions_total": 19549
+    },
+    "test_pair_level": {
+      "n": 44555,
+      "exact_match": 0.4673773987206823,
+      "micro_precision": 0.6160073167409368,
+      "micro_recall": 0.673832989207944,
+      "micro_f1": 0.6436239427456083,
+      "macro_precision": 0.11877004505391205,
+      "macro_recall": 0.10392212183208326,
+      "macro_f1": 0.10547424745775204,
+      "labels_with_support_or_pred": 101,
+      "multi_action_true_n": 2022,
+      "multi_action_all_true_recalled_rate": 0.28536102868447083,
+      "multi_action_any_true_recalled_rate": 0.870919881305638,
+      "predicted_extra_actions_total": 19733
+    },
+    "test_code_level": {
+      "n": 44555,
+      "exact_match": 0.718213444057906,
+      "micro_precision": 0.8398752626940547,
+      "micro_recall": 0.792456450821944,
+      "micro_f1": 0.815477104679992,
+      "macro_precision": 0.7953747252614365,
+      "macro_recall": 0.7316236525900276,
+      "macro_f1": 0.7611476156413732,
+      "labels_with_support_or_pred": 6,
+      "multi_action_true_n": 1988,
+      "multi_action_all_true_recalled_rate": 0.41951710261569414,
+      "multi_action_any_true_recalled_rate": 0.9426559356136821,
+      "predicted_extra_actions_total": 7086
+    },
+    "test_function_level": {
+      "n": 44555,
+      "exact_match": 0.8035686230501627,
+      "micro_precision": 0.9166885928193843,
+      "micro_recall": 0.8419156414762742,
+      "micro_f1": 0.8777125058687463,
+      "macro_precision": 0.916447433109765,
+      "macro_recall": 0.8412225434420357,
+      "macro_f1": 0.8771976830056212,
+      "labels_with_support_or_pred": 2,
+      "multi_action_true_n": 965,
+      "multi_action_all_true_recalled_rate": 0.5367875647668394,
+      "multi_action_any_true_recalled_rate": 0.9616580310880829,
+      "predicted_extra_actions_total": 3483
+    },
+    "summary_file": "results/classification/model_evaluation_summary.json"
+  },
+  "backfill_summary": {
+    "candidate_description_tasks": 238679,
+    "inventory_tasks": 238628,
+    "optional_conflict_tasks": 51,
+    "predicted_has_behavior_tasks": 182060,
+    "predicted_insufficient_information_tasks": 56619,
+    "predicted_action_rows_backfilled_tasks": 237247,
+    "predicted_unique_cache_keys": 158049,
+    "predicted_action_rows_unique": 159264,
+    "prediction_summary_file": "results/classification/prediction_summary.json"
+  },
+  "final_behavior_table_provenance": {
+    "initial_behavior_rows": 361666,
+    "minus_duplicate_rows": 669,
+    "minus_evidence_conflict_rows": 573,
+    "minus_role_uncertain_rows": 667,
+    "prior_coding_rows": 359757,
+    "text_classifier_backfill_rows": 237247,
+    "final_behavior_rows": 597004,
+    "source_file": "data/behavior_sources.csv.gz",
+    "note": "final behavior_id is a one-to-one mapping to the retained prior-coded rows and model-backfilled action rows; internal provisional candidate table is not redistributed"
+  },
+  "artifacts": {
+    "trained_model_redistributed": false,
+    "artifact_note": "The trained scikit-learn artifact is kept local only and is not published; model weights are not required to reproduce the published tables from final structured data.",
+    "default_reproduction_starts_from": "final public structured tables (data/behaviors.csv, data/behavior_sources.csv.gz, results/*)",
+    "training_script": "code/train_behavior_classifier.py",
+    "prediction_script": "code/predict_behavior_classifier.py",
+    "library_module": "code/behavior_classifier.py"
+  },
+  "language_model_stages": {
+    "initial_video_recognition": "Qwen3-VL-Plus used for initial video interpretation (P1-P2 workflow)",
+    "consolidation_and_classification": "Qwen3-Max used for consolidation/classification prompts (P3-P5 workflow)",
+    "comparison_only_not_backfilled": "Qwen4-Max 500-item de-identified text-coding pilot (P6) was a comparison only and did not replace labels in the final table",
+    "comparison_script_note": "No API endpoint, key, or model call is included in this repository; analysis scripts do not call external models."
+  }
+}

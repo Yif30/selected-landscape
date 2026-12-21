@@ -1,20 +1,47 @@
 """Plot quantitative panels from figure_data without video frames or boundary files."""
 from pathlib import Path
 import argparse
+import json
 import numpy as np
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import TwoSlopeNorm
-from common import ROOT,SCENES,CATEGORIES,BEHAVIORS,read
-plt.rcParams.update({"font.family":"sans-serif","font.sans-serif":["Microsoft YaHei","Arial","DejaVu Sans"],"font.size":9,"axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42,"svg.fonttype":"none"})
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+from common import ROOT,OUT,SCENES,CATEGORIES,BEHAVIORS,read,source_path
+plt.rcParams.update({"font.family":"sans-serif","font.sans-serif":["Arial","DejaVu Sans"],"font.size":9,"axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42,"svg.fonttype":"none"})
 SC=["#4B799B","#AB6848","#71865A","#8C759C"]
 CC=["#9B8F86","#A8B48A","#8FA1B3","#C3A6A0","#D1A36F","#B99174","#8E7E95"]
 BC=["#B78274","#A56A6E","#C8A47A","#92A58F","#A79F96","#7E98A6"]
+ELEMENT_DISPLAY={
+    "塑料":"Plastic","食物":"Food","不锈钢":"Stainless steel","舞台":"Stage",
+    "灯笼":"Lanterns","仿古建筑":"Revival-style arch.","星巴克":"Starbucks",
+    "连锁":"Chain branding","标志":"Signage","地铁站":"Metro stations",
+    "自动扶梯":"Escalators","停车场":"Car parks",
+}
+PROVINCE_DISPLAY={
+    "北京市":"Beijing","天津市":"Tianjin","河北省":"Hebei","山西省":"Shanxi",
+    "内蒙古自治区":"Inner Mong.","辽宁省":"Liaoning","吉林省":"Jilin",
+    "黑龙江省":"Heilongjiang","上海市":"Shanghai","江苏省":"Jiangsu",
+    "浙江省":"Zhejiang","安徽省":"Anhui","福建省":"Fujian","江西省":"Jiangxi",
+    "山东省":"Shandong","河南省":"Henan","湖北省":"Hubei","湖南省":"Hunan",
+    "广东省":"Guangdong","广西壮族自治区":"Guangxi","海南省":"Hainan",
+    "重庆市":"Chongqing","四川省":"Sichuan","贵州省":"Guizhou","云南省":"Yunnan",
+    "西藏自治区":"Tibet","陕西省":"Shaanxi","甘肃省":"Gansu","青海省":"Qinghai",
+    "宁夏回族自治区":"Ningxia","新疆维吾尔自治区":"Xinjiang",
+}
+CATEGORY_DISPLAY={
+    "Architecture":"Architecture","Natural features":"Natural features",
+    "Street infrastructure":"Street infra.","Landscape decoration":"Landscape",
+    "Commercial signage":"Signage","Consumption interfaces":"Consumption",
+    "Display facilities":"Display",
+}
+RESOLUTION_DISPLAY={"seven_categories":"Seven categories","all_items":"All element items"}
 def frame(figure,file):return read(f"figure_data/{figure}/{file}.csv")
-def store(fig,name,out):
-    fig.tight_layout()
+def store(fig,name,out,rect=None):
+    fig.tight_layout() if rect is None else fig.tight_layout(rect=rect)
     for ext in ["png","pdf","svg"]:fig.savefig(out/f"{name}.{ext}",dpi=300)
     plt.close(fig)
 def network(nodes,edges,value,ax):
@@ -22,12 +49,15 @@ def network(nodes,edges,value,ax):
     for r in edges.itertuples():
         a,c=lookup.loc[r.province_a],lookup.loc[r.province_b]
         ax.plot([a.lon,c.lon],[a.lat,c.lat],color="#B66B44" if r.edge_type=="similar" else "#476E99",alpha=.28,lw=.7,zorder=0)
-    image=ax.scatter(nodes.lon,nodes.lat,c=nodes[value],s=15+nodes.block_count*5,cmap="viridis",edgecolors="white",linewidth=.5)
+    if value is None:
+        image=ax.scatter(nodes.lon,nodes.lat,s=15+nodes.block_count*5,color="#7C8A91",edgecolors="white",linewidth=.5,zorder=1)
+    else:
+        image=ax.scatter(nodes.lon,nodes.lat,c=nodes[value],s=15+nodes.block_count*5,cmap="viridis",edgecolors="white",linewidth=.5)
     ax.set(xlabel="Longitude (°E)",ylabel="Latitude (°N)")
     return image
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--output",type=Path,default=ROOT/"figures")
+    parser.add_argument("--output",type=Path,default=OUT/"figures")
     args=parser.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     d=frame("Fig1","Fig1a_overall_scene_duration_share")
     fig,ax=plt.subplots(figsize=(5,3));ax.bar(d.scene_type,d.duration_share,color=SC);ax.set(ylabel="Scene-duration share")
@@ -44,12 +74,20 @@ def main():
             z=d[d.scene.eq(form)].sort_values("bin");ax.fill_between(z.bin.to_numpy(float),z.q25.to_numpy(float),z.q75.to_numpy(float),color=color,alpha=.12);ax.plot(z.bin,z["mean"],color=color,label=form)
         ax.set(xlabel=direction.title()+" (degrees)",ylabel="Block scene-duration share");ax.legend()
     store(fig,"Fig1b_geographic_profiles",out)
+    n=frame("Fig2","Fig2c_province_nodes");e=frame("Fig1","Fig1b_province_extreme_edges")
+    fig,ax=plt.subplots(figsize=(7,5));network(n,e,None,ax)
+    ax.legend(handles=[
+        Line2D([0],[0],color="#B66B44",lw=1.2,label=f"Similar ({int(e.edge_type.eq('similar').sum())})"),
+        Line2D([0],[0],color="#476E99",lw=1.2,label=f"Dissimilar ({int(e.edge_type.eq('dissimilar').sum())})"),
+    ],loc="lower left",frameon=False,fontsize=8)
+    store(fig,"Fig1b_province_scene_network",out)
     d=frame("Fig1","Fig1c_anchor_element_matrix")
     names=d.sort_values("element_order").element.drop_duplicates().tolist()
+    labels=[ELEMENT_DISPLAY.get(name,name if str(name).isascii() else f"Element {i+1}") for i,name in enumerate(names)]
     fig,ax=plt.subplots(figsize=(6,max(4,len(names)*.3)))
     for row in d.itertuples():
         ax.scatter(SCENES.index(row.scene_type),names.index(row.element),s=20+700*row.prevalence_median,c=[row.log2_prevalence_ratio_median],cmap="RdBu_r",norm=TwoSlopeNorm(vcenter=0,vmin=-4,vmax=4),edgecolors="white",linewidth=.3)
-    ax.set_xticks(range(4),SCENES);ax.set_yticks(range(len(names)),names);ax.invert_yaxis();ax.set(xlabel="Scene form")
+    ax.set_xticks(range(4),SCENES);ax.set_yticks(range(len(names)),labels);ax.invert_yaxis();ax.set(xlabel="Scene form")
     fig.colorbar(plt.cm.ScalarMappable(norm=TwoSlopeNorm(vcenter=0,vmin=-4,vmax=4),cmap="RdBu_r"),ax=ax,label="log2 prevalence ratio")
     store(fig,"Fig1c_element_representation",out)
     d=frame("Fig1","Fig1d_equal_depth_element_present_sensitivity");v=frame("Fig1","Fig1d_cumulative_vocabulary_curve")
@@ -66,10 +104,14 @@ def main():
     ax.set(xlabel="Scenes per block and form",ylabel="Mean pairwise Jaccard");ax.legend()
     store(fig,"Fig1e_rarefaction",out)
     d=frame("Fig2","Fig2a_category_curve_samples");g=frame("Fig2","Fig2a_category_gini_h80")
-    fig,axes=plt.subplots(2,4,figsize=(12,6))
-    for category,color,ax in zip(CATEGORIES,CC,axes.flat):
+    overall=read("results/element_exposure_ranking.csv").sort_values("rank")
+    concentration=json.loads(source_path("results/environment_concentration.json").read_text(encoding="utf-8"))
+    all_gini=float(concentration["global_gini"])
+    fig,axes=plt.subplots(3,3,figsize=(11,9));axes_flat=axes.ravel()
+    for category,color,ax in zip(CATEGORIES,CC,axes_flat[:7]):
         z=d[d.category.eq(category)];ax.plot(100*z.element_share,z.cum_exposure_share,color=color);ax.axhline(.8,color="gray",ls="--",lw=.6);ax.set(title=category,xscale="log",xlabel="Elements retained (%)",ylabel="Exposure share")
-    ax=axes.flat[-1];ax.barh(g.category,g.gini,color=CC);ax.set(xlabel="Gini",xlim=(0,1))
+    ax=axes_flat[7];ax.plot(100*overall.element_share,overall.cum_exposure_share,color="#2C3E50",lw=1.3);ax.axhline(.8,color="gray",ls="--",lw=.6);ax.set(title=f"All elements (Gini = {all_gini:.3f})",xscale="log",xlabel="Elements retained (%)",ylabel="Exposure share")
+    ax=axes_flat[8];ax.barh(g.category,g.gini,color=CC);ax.axvline(all_gini,color="#2C3E50",ls="--",lw=.8);ax.set(xlabel="Gini",xlim=(0,1));ax.text(all_gini,1.01,f"All {all_gini:.3f}",transform=ax.get_xaxis_transform(),ha="center",va="bottom",fontsize=8)
     store(fig,"Fig2a_category_concentration",out)
     d=frame("Fig2","Fig2b_functional_reweighting")
     fig,ax=plt.subplots(figsize=(7,4));ax.barh(d.category,100*d.fdi,color=CC);ax.axvline(0,color="gray",lw=.8);ax.set(xlabel="Head − full category share (pp)")
@@ -79,10 +121,14 @@ def main():
     store(fig,"Fig2c_province_item_network",out)
     d=frame("Fig2","Fig2d_selected_pair_category_compositions")
     groups=list(d.groupby(["selection_resolution","province"],sort=False))
-    fig,axes=plt.subplots(1,len(groups),figsize=(12,3.5))
-    for ((resolution,province),z),ax in zip(groups,axes):
-        z=z.set_index("category").reindex(CATEGORIES);ax.pie(z.share,colors=CC,wedgeprops={"width":.35},startangle=90);ax.set_title(province+"\n"+resolution)
-    store(fig,"Fig2d_selected_province_pairs",out)
+    fig,axes=plt.subplots(1,len(groups),figsize=(12,4))
+    for i,(((resolution,province),z),ax) in enumerate(zip(groups,axes)):
+        z=z.set_index("category").reindex(CATEGORIES);ax.pie(z.share,colors=CC,wedgeprops={"width":.35},startangle=90)
+        name=PROVINCE_DISPLAY.get(str(province))
+        if name is None:name=str(province) if str(province).isascii() else f"Province {i+1}"
+        ax.set_title(name+"\n"+RESOLUTION_DISPLAY.get(resolution,resolution))
+    fig.legend(handles=[Patch(facecolor=color,edgecolor="none",label=CATEGORY_DISPLAY.get(category,category)) for category,color in zip(CATEGORIES,CC)],loc="lower center",ncol=7,frameon=False,bbox_to_anchor=(0.5,0.02),fontsize=8)
+    store(fig,"Fig2d_selected_province_pairs",out,rect=(0,0.14,1,0.88))
     fig,axes=plt.subplots(1,2,figsize=(9,3.5))
     for name,title,ax in zip(["Fig2e_category_pair_similarity","Fig2f_item_pair_similarity"],["Seven categories","Element items"],axes):
         z=frame("Fig2",name);ax.hist(z.similarity,bins=24,color="#7898AE",edgecolor="white");ax.axvline(z.similarity.median(),color="gray");ax.set(title=title,xlabel="Province-pair similarity (1 − TVD)",ylabel="Province pairs")

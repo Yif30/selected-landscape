@@ -1,0 +1,23 @@
+﻿metric,scope,value,display_value,note
+scenes_total,all,459487.0,,scene rows in data/scenes.csv
+total_duration_seconds,all,3233179.2,,scene duration sum in seconds
+total_duration_hours,all,898.1053333333334,898.1,hours
+s2_share_pct,base,67.1301702052271,67.1,duration-weighted share of S2 scenes
+s2_share_pct,duplicate_weighted,67.19147734514794,67.2,duration divided by within-block source_video_id multiplicity
+s2_share_pct,exclude_unmatched,67.06604061038217,67.1,scenes whose video has a source_video_id only
+unique_elements,base,42874.0,,distinct element_id
+top80_element_count,base,1623.0,,elements covering 80% of exposure
+top80_element_share_pct,base,3.7855110323272845,3.8,top80 count / unique elements
+unique_elements,duplicate_weighted,42874.0,,distinct element_id
+top80_element_count,duplicate_weighted,1616.0,,elements covering 80% of weighted exposure
+top80_element_share_pct,duplicate_weighted,3.769184120912441,3.8,top80 count / unique elements
+unique_elements,exclude_unmatched,42781.0,,distinct element_id among matched scenes
+top80_element_count,exclude_unmatched,1624.0,,elements covering 80% of exposure in matched scenes
+top80_element_share_pct,exclude_unmatched,3.796077698043524,3.8,top80 count / unique elements
+excluded_scenes,exclude_unmatched,2506.0,,scenes from videos without source_video_id
+excluded_duration_seconds,exclude_unmatched,16578.1,,duration of excluded scenes
+videos_total,audit,45804.0,,rows in data/videos.csv
+videos_missing_source_video_id,audit,222.0,,no block-level source_video_id
+missing_source_with_classified_scenes,audit,220.0,,220 unmatched classified records in text
+missing_source_without_classified_scenes,audit,2.0,,no classified scenes; excluded or kept gives identical shares
+missing_source_scene_rows,audit,0.0,,scene rows belonging to the zero-classified missing-source videos

@@ -1,0 +1,62 @@
+{
+  "created": "2026-12-21T07:34:01.811203+00:00",
+  "panel_a": {
+    "rows": 189,
+    "distinct_outcomes": 63,
+    "coverage": {
+      "estimated_3_scales": 63,
+      "duplicate_definition": 6
+    },
+    "best_layer_by_outcome": {
+      "邻近环境": 38,
+      "城市背景": 18,
+      "省级背景": 7
+    },
+    "positive_prediction_gain_by_outcome": {
+      "邻近环境": 30,
+      "城市背景": 6,
+      "省级背景": 3
+    },
+    "q_layer_global_lt05_rows": 24,
+    "all_distinct_outcomes_retained_in_grid": true
+  },
+  "panel_b": {
+    "candidates": 75,
+    "display_status": {
+      "Nonsignificant same direction": 50,
+      "Nonsignificant reversal": 18,
+      "Retained": 6,
+      "Significant reversal": 1
+    },
+    "by_model": {
+      "behavior12": 49,
+      "scenes": 18,
+      "gini8": 8
+    },
+    "q_joint_global_lt05": 7,
+    "retained": 6
+  },
+  "panel_c": {
+    "net_rows": 80,
+    "component_rows": 320,
+    "factors": 39,
+    "outcomes": [
+      "focal_media_share",
+      "background_everyday_share"
+    ],
+    "max_additivity_error_pp": 9.769962616701378e-15,
+    "max_aggregate_reproduction_error": 9.80118763926896e-17,
+    "max_closure_error": 1.0061396160665481e-16,
+    "net_q_lt05": 8,
+    "source_behaviour_rows": 279451,
+    "source_scene_rows": 459487
+  },
+  "inputs": {
+    "behaviors": "data/behaviors.csv",
+    "scenes": "data/scenes.csv",
+    "scale_comparison": "results/geography/scale_comparison.csv",
+    "single_indicator_all": "results/geography/single_indicator_all.csv",
+    "morphology_contrasts": "results/geography/morphology_contrasts.csv",
+    "joint_candidates": "results/geography/joint/joint_candidate_univariate_vs_joint.csv"
+  }
+}

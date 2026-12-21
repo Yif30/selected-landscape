@@ -1,0 +1,76 @@
+{
+  "created": "2026-12-21T07:41:18.208052+00:00",
+  "source": "restricted manual-review exports; individual rows are not redistributed",
+  "coverage": {
+    "videos": 400,
+    "street_blocks": 40,
+    "scene_positions": 4595,
+    "effective_scene_ratings": 9190,
+    "effective_video_ratings": 800,
+    "all_exported_scene_rows": 9820,
+    "all_exported_video_rows": 853,
+    "third_review_videos": 53,
+    "third_review_scene_ratings": 630
+  },
+  "display_values": {
+    "Scene boundary": {
+      "judged_correct": "87.94%",
+      "agreement": "78.76%",
+      "cohen_kappa": "-0.002"
+    },
+    "Scene type": {
+      "judged_correct": "86.86%",
+      "agreement": "79.93%",
+      "cohen_kappa": "0.121"
+    },
+    "Scene description": {
+      "judged_correct": "92.86%",
+      "agreement": "87.42%",
+      "cohen_kappa": "0.051"
+    },
+    "Focal action": {
+      "judged_correct": "92.12%",
+      "agreement": "86.38%",
+      "cohen_kappa": "0.063"
+    },
+    "Background action": {
+      "judged_correct": "91.98%",
+      "agreement": "85.75%",
+      "cohen_kappa": "0.034"
+    },
+    "Environmental category": {
+      "judged_correct": "92.40%",
+      "agreement": "86.72%",
+      "cohen_kappa": "0.054"
+    },
+    "Visible text": {
+      "judged_correct": "88.63%",
+      "agreement": "81.13%",
+      "cohen_kappa": "0.064"
+    }
+  },
+  "environment_metrics": {
+    "element_precision": {
+      "mean_pct": 73.34264417845485,
+      "display": "73.34%",
+      "n": 9190
+    },
+    "element_recall": {
+      "mean_pct": 70.54351468988031,
+      "display": "70.54%",
+      "n": 9190
+    },
+    "element_f1": {
+      "mean_pct": 70.56817192600653,
+      "display": "70.57%",
+      "n": 9190
+    }
+  },
+  "boundary_shift": {
+    "n_flagged_boundary_incorrect": 1108,
+    "mean_absolute_shift_seconds": 1.1241516245487364,
+    "n_shift_nonmissing": 1108,
+    "display_mean_abs_seconds": "1.12"
+  },
+  "scope_note": "Ratings assess the initial scene descriptions and boundaries. The accuracy of the final categories was not independently assessed. Raw reviewer-level records contain working identifiers, titles and local paths and are not distributed; this file is an anonymous aggregate only. The underlying individual review exports are not part of the public package, so public verification is limited to this aggregate level; no individual records were reconstructed."
+}

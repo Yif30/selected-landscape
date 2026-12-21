@@ -1,0 +1,317 @@
+{
+  "models": [
+    {
+      "model_id": "scenes",
+      "label": "S1–S4 场景份额",
+      "outcomes": [
+        "scene_S1",
+        "scene_S2",
+        "scene_S3",
+        "scene_S4"
+      ],
+      "terms": [
+        "log_density",
+        "diversity",
+        "log_junction_density",
+        "log_nightlight",
+        "building_coverage",
+        "log_area_heterogeneity",
+        "log_building_density",
+        "log_nearest_centroid_distance",
+        "brand_share",
+        "city_log_population",
+        "city_secondary_share",
+        "city_tertiary_share",
+        "prov_secondary_share",
+        "prov_tertiary_share",
+        "prov_urban_share"
+      ],
+      "controls": [
+        "videos_scene"
+      ],
+      "controls_by_outcome": {
+        "scene_S1": [
+          "videos_scene"
+        ],
+        "scene_S2": [
+          "videos_scene"
+        ],
+        "scene_S3": [
+          "videos_scene"
+        ],
+        "scene_S4": [
+          "videos_scene"
+        ]
+      },
+      "composition_roles": {
+        "场景形式": [
+          "scene_S1",
+          "scene_S2",
+          "scene_S3",
+          "scene_S4"
+        ]
+      },
+      "n": 168,
+      "provinces": 30,
+      "cities": 108,
+      "candidate_pairs": 18,
+      "priority_candidate_pairs": 8,
+      "sample_ids_sha256": "6a710917538ecda7c3beb9f9990cc7a349fed54dd67452889867a093ee785503",
+      "missing_counts": {
+        "scene_S1": 0,
+        "scene_S2": 0,
+        "scene_S3": 0,
+        "scene_S4": 0,
+        "log_density": 0,
+        "diversity": 0,
+        "log_junction_density": 1,
+        "log_nightlight": 0,
+        "building_coverage": 10,
+        "log_area_heterogeneity": 11,
+        "log_building_density": 10,
+        "log_nearest_centroid_distance": 11,
+        "brand_share": 2,
+        "city_log_population": 25,
+        "city_secondary_share": 25,
+        "city_tertiary_share": 25,
+        "prov_secondary_share": 0,
+        "prov_tertiary_share": 0,
+        "prov_urban_share": 0,
+        "videos_scene": 0,
+        "block_id": 0,
+        "province": 0,
+        "city_id": 0
+      }
+    },
+    {
+      "model_id": "gini8",
+      "label": "总体与七类要素曝光 Gini",
+      "outcomes": [
+        "environment_gini",
+        "env_gini_1",
+        "env_gini_2",
+        "env_gini_3",
+        "env_gini_4",
+        "env_gini_5",
+        "env_gini_6",
+        "env_gini_7"
+      ],
+      "terms": [
+        "water_share",
+        "pedestrian_length_share",
+        "building_coverage",
+        "log_area_heterogeneity",
+        "mean_elevation_m",
+        "prov_secondary_share",
+        "prov_urban_share",
+        "prov_log_income_pc"
+      ],
+      "controls": [
+        "videos_environment"
+      ],
+      "controls_by_outcome": {
+        "environment_gini": [
+          "videos_environment"
+        ],
+        "env_gini_1": [
+          "videos_environment"
+        ],
+        "env_gini_2": [
+          "videos_environment"
+        ],
+        "env_gini_3": [
+          "videos_environment"
+        ],
+        "env_gini_4": [
+          "videos_environment"
+        ],
+        "env_gini_5": [
+          "videos_environment"
+        ],
+        "env_gini_6": [
+          "videos_environment"
+        ],
+        "env_gini_7": [
+          "videos_environment"
+        ]
+      },
+      "composition_roles": {},
+      "n": 187,
+      "provinces": 30,
+      "cities": 126,
+      "candidate_pairs": 8,
+      "priority_candidate_pairs": 2,
+      "sample_ids_sha256": "aafc5a22a1f7be87092748585262b5cdf95f3bf190449a8958b541283d323b96",
+      "missing_counts": {
+        "environment_gini": 0,
+        "env_gini_1": 0,
+        "env_gini_2": 0,
+        "env_gini_3": 0,
+        "env_gini_4": 0,
+        "env_gini_5": 0,
+        "env_gini_6": 0,
+        "env_gini_7": 1,
+        "water_share": 6,
+        "pedestrian_length_share": 1,
+        "building_coverage": 10,
+        "log_area_heterogeneity": 11,
+        "mean_elevation_m": 0,
+        "prov_secondary_share": 0,
+        "prov_urban_share": 0,
+        "prov_log_income_pc": 0,
+        "videos_environment": 0,
+        "block_id": 0,
+        "province": 0,
+        "city_id": 0
+      }
+    },
+    {
+      "model_id": "behavior12",
+      "label": "焦点与背景人物十二类行为份额",
+      "outcomes": [
+        "focal_behavior_1",
+        "focal_behavior_2",
+        "focal_behavior_3",
+        "focal_behavior_4",
+        "focal_behavior_5",
+        "focal_behavior_6",
+        "background_behavior_1",
+        "background_behavior_2",
+        "background_behavior_3",
+        "background_behavior_4",
+        "background_behavior_5",
+        "background_behavior_6"
+      ],
+      "terms": [
+        "log_density",
+        "commercial_share",
+        "impervious_share",
+        "vegetation_water_share",
+        "log_junction_density",
+        "pedestrian_length_share",
+        "log_nightlight",
+        "building_coverage",
+        "median_compactness",
+        "log_area_heterogeneity",
+        "log_building_density",
+        "log_nearest_centroid_distance",
+        "mean_elevation_m",
+        "city_log_population",
+        "city_secondary_share",
+        "city_tertiary_share",
+        "city_urban_share",
+        "prov_log_gdp_pc",
+        "prov_secondary_share",
+        "prov_urban_share",
+        "prov_log_income_pc"
+      ],
+      "controls": [
+        "videos_background",
+        "videos_focal"
+      ],
+      "controls_by_outcome": {
+        "focal_behavior_1": [
+          "videos_focal"
+        ],
+        "focal_behavior_2": [
+          "videos_focal"
+        ],
+        "focal_behavior_3": [
+          "videos_focal"
+        ],
+        "focal_behavior_4": [
+          "videos_focal"
+        ],
+        "focal_behavior_5": [
+          "videos_focal"
+        ],
+        "focal_behavior_6": [
+          "videos_focal"
+        ],
+        "background_behavior_1": [
+          "videos_background"
+        ],
+        "background_behavior_2": [
+          "videos_background"
+        ],
+        "background_behavior_3": [
+          "videos_background"
+        ],
+        "background_behavior_4": [
+          "videos_background"
+        ],
+        "background_behavior_5": [
+          "videos_background"
+        ],
+        "background_behavior_6": [
+          "videos_background"
+        ]
+      },
+      "composition_roles": {
+        "焦点人物": [
+          "focal_behavior_1",
+          "focal_behavior_2",
+          "focal_behavior_3",
+          "focal_behavior_4",
+          "focal_behavior_5",
+          "focal_behavior_6"
+        ],
+        "背景人物": [
+          "background_behavior_1",
+          "background_behavior_2",
+          "background_behavior_3",
+          "background_behavior_4",
+          "background_behavior_5",
+          "background_behavior_6"
+        ]
+      },
+      "n": 165,
+      "provinces": 30,
+      "cities": 106,
+      "candidate_pairs": 49,
+      "priority_candidate_pairs": 18,
+      "sample_ids_sha256": "854d33ae60f1d655b0e784b3e45e598a6aa6a4f0c7efa44be397cc4e5ae1ba21",
+      "missing_counts": {
+        "focal_behavior_1": 0,
+        "focal_behavior_2": 0,
+        "focal_behavior_3": 0,
+        "focal_behavior_4": 0,
+        "focal_behavior_5": 0,
+        "focal_behavior_6": 0,
+        "background_behavior_1": 0,
+        "background_behavior_2": 0,
+        "background_behavior_3": 0,
+        "background_behavior_4": 0,
+        "background_behavior_5": 0,
+        "background_behavior_6": 0,
+        "log_density": 0,
+        "commercial_share": 0,
+        "impervious_share": 6,
+        "vegetation_water_share": 6,
+        "log_junction_density": 1,
+        "pedestrian_length_share": 1,
+        "log_nightlight": 0,
+        "building_coverage": 10,
+        "median_compactness": 11,
+        "log_area_heterogeneity": 11,
+        "log_building_density": 10,
+        "log_nearest_centroid_distance": 11,
+        "mean_elevation_m": 0,
+        "city_log_population": 25,
+        "city_secondary_share": 25,
+        "city_tertiary_share": 25,
+        "city_urban_share": 25,
+        "prov_log_gdp_pc": 0,
+        "prov_secondary_share": 0,
+        "prov_urban_share": 0,
+        "prov_log_income_pc": 0,
+        "videos_background": 0,
+        "videos_focal": 0,
+        "block_id": 0,
+        "province": 0,
+        "city_id": 0
+      }
+    }
+  ],
+  "seed": 20261124
+}

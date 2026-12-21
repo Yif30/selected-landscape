@@ -1,15 +1,23 @@
 # 提示词与分类格式
 
-模板版本：依据 `Selected_landscape_1009.docx` 投稿版及公开分类字典修订。P1–P5 使用四类场景、七类环境、六类行为和两类行为功能。二级行为标签保留公开映射表的原文。
+模板版本：依据投稿版及公开分类字典修订。P1–P5 使用四类场景、七类环境、六类行为和两类行为功能；二级行为标签保留公开映射表的原文。P6 是最终投稿版六类行为的去标识化纯文本编码模板，用于 500 条对照核查。
 
 | 文件 | 用途与输入 | 输出形式 |
 | --- | --- | --- |
-| [P1_primary_video_interpretation_Chinese.txt](P1_primary_video_interpretation_Chinese.txt) | 从视频提取场景边界、物理环境和人物行为；输入视频、研究编号及字典内容 | 含 `scene_analysis` 与 `video_summary` 的 JSON 对象 |
-| [P2_video_review_Chinese.txt](P2_video_review_Chinese.txt) | 依据视频和 P1 分类定义完善已有结构化记录 | 与 P1 完全相同的完整 JSON 对象 |
-| [P3_behavior_classification_Chinese.txt](P3_behavior_classification_Chinese.txt) | 将带场景编号和视觉角色的动作描述归入六类行为，关联二级标签与功能 | 行为条目的 JSON 数组 |
-| [P4_environment_classification_Chinese.txt](P4_environment_classification_Chinese.txt) | 将可见物理元素词项归入七类环境，匹配最终元素字典 | 环境条目的 JSON 数组 |
-| [P5_behavior_function_mapping_Chinese.md](P5_behavior_function_mapping_Chinese.md) | 按一级行为与二级标签的组合赋予功能，内含完整公开映射表 | 带 `function` 的行为条目 JSON 数组 |
+| [P1_primary_video_interpretation_Chinese.txt](P1_primary_video_interpretation_Chinese.txt) | 初始视频识别：从视频提取场景边界、物理环境和人物行为；输入视频、研究编号及字典内容 | 含 `scene_analysis` 与 `video_summary` 的 JSON 对象 |
+| [P2_video_review_Chinese.txt](P2_video_review_Chinese.txt) | 复核与完善初始识别：依据视频和 P1 分类定义完善已有结构化记录 | 与 P1 完全相同的完整 JSON 对象 |
+| [P3_behavior_classification_Chinese.txt](P3_behavior_classification_Chinese.txt) | 归并分类：将带场景编号和视觉角色的动作描述归入六类行为，关联二级标签与功能 | 行为条目的 JSON 数组 |
+| [P4_environment_classification_Chinese.txt](P4_environment_classification_Chinese.txt) | 归并分类：将可见物理元素词项归入七类环境，匹配最终元素字典 | 环境条目的 JSON 数组 |
+| [P5_behavior_function_mapping_Chinese.md](P5_behavior_function_mapping_Chinese.md) | 归并分类：按一级行为与二级标签的组合赋予功能，内含完整公开映射表 | 带 `function` 的行为条目 JSON 数组 |
+| [P6_behavior_text_coding_Chinese.txt](P6_behavior_text_coding_Chinese.txt) | 去标识化动作文字的六类行为编码模板；输入仅含 `id` 与去标识化 `text`，用于 500 条 Qwen4-Max 对照 | 与输入一一对应的 JSON 数组，含 `status` 与 `actions` |
 | [README.md](README.md) | 模板用途、字段定义及分类关系 | Markdown 文本 |
+
+## 模板用途与模型阶段
+
+- P1–P2 是初始视频识别与复核阶段的提示词模板；该阶段研究中使用 Qwen3-VL-Plus 处理视频输入。模板本身不含模型名称、API 地址或密钥。
+- P3–P5 是归并分类阶段的提示词模板；该阶段研究中使用 Qwen3-Max 进行行为与环境归并分类和功能映射。实际使用中模型名称和调用设置由运行环境提供，不写入公开仓库。
+- P6 由去标识化的动作文字编码提示词整理而来，保留原中文模板内容；仅在 500 条对照中由 Qwen4-Max 运行，用于报告与既有编码/本地文本分类器的一致性。该对照结果未替换主分析的任何标签，也未用于主分析补编。模板不包含人物身份或地点信息，也不表示这些文本会公开。
+- 仓库不包含任何 API 端点、密钥、模型文件或调用脚本。模板用于说明标注协议和字段格式；公开数值分析脚本直接读取公开结构化表，默认复现不需要调用视频模型或文本大模型。
 
 字典内容须随标注任务提供给模型。文件名或路径不代表模型已读取对应内容。数值分析脚本直接读取公开结构化表；运行统计计算不需要调用视频模型。
 

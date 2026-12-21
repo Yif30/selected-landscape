@@ -1,6 +1,6 @@
 # 场景研究核心数据
 
-本目录包含视频清单、街区登记、最终场景、环境和行为表，以及按场景关联的 JSON Lines 数据。分析单位为研究视频中的场景。
+本目录包含视频清单、街区登记、最终场景、环境和行为表、行为来源表、按场景关联的 JSON Lines 数据，以及 `geography/` 下的街区级地理分析输入。分析单位为研究视频中的场景；地理分析以街区为分析单位。
 
 CSV 使用带 BOM 的 UTF-8 编码，首行为字段名。编号按文本读取，保留前导零及平台长整数。布尔字段在视频表中为 True/False，在场景人物存在标记中为 0/1。空白来源编号或链接表示元数据缺失。
 
@@ -14,10 +14,12 @@ CSV 使用带 BOM 的 UTF-8 编码，首行为字段名。编号按文本读取�
 
 | 文件 | 用途与内容 | 形式 |
 | --- | --- | --- |
+| [behavior_sources.csv.gz](behavior_sources.csv.gz) | 最终行为表每条记录的来源类别与细节；行为编号与 behaviors.csv 一一对应，压缩 CSV | CSV 表格（gzip 压缩） |
 | [behaviors.csv](behaviors.csv) | 最终人物行为表，按视觉角色记录一级行为、二级标签及映射得到的功能。一个场景或角色可包含多个行为。 | CSV 表格 |
 | [blocks.csv](blocks.csv) | 采样街区登记表，包含行政区划、WGS84 坐标及采样批次。 | CSV 表格 |
 | [dataset_summary.json](dataset_summary.json) | 核心数据规模的单个 JSON 汇总对象。 | JSON 对象 |
 | [environment.csv](environment.csv) | 最终环境关联表，同一场景与同一元素仅保留一行，类别来自最终环境元素字典。 | CSV 表格 |
+| [geography/README.md](geography/README.md) | 街区级地理指标、结局定义、尺度规则及 X/Y 输入表的字段说明 | Markdown 文本 |
 | [scenes.csv](scenes.csv) | 最终 S1–S4 场景表，提供视频内时间位置、持续时间、场景形式及人物存在标记。 | CSV 表格 |
 | [scenes.jsonl.gz](scenes.jsonl.gz) | 按场景关联环境与行为的压缩 JSON Lines。 | gzip 压缩 JSON Lines |
 | [videos.csv](videos.csv) | 视频清单；每行对应一个街区检索或归档中的研究视频记录，包含来源链接、归档状态和公开场景数量。 | CSV 表格 |
@@ -102,6 +104,20 @@ CSV 使用带 BOM 的 UTF-8 编码，首行为字段名。编号按文本读取�
 | `behavior_code` | 整数 1–6；Digital production、Performance、Consumption、Social interaction、Rest、Movement。 |
 | `behavior_subtype` | 字符串；中文二级行为标签，是功能映射复合键的一部分。 |
 | `function` | 枚举字符串；media_oriented 或 everyday_practice，按一级行为与二级标签的组合确定。 |
+
+## behavior_sources.csv.gz：行为记录来源
+
+gzip 压缩的 UTF-8 带 BOM CSV，按 `behavior_id` 与 `behaviors.csv` 一一对应，用于区分既有编码与本地文本分类器补编记录。最终 597,004 条中 `prior_coding` 为 359,757 条、`text_classifier_backfill` 为 237,247 条。内部候选底表与原始动作文本不公开。
+
+| 字段 | 形式、单位与含义 |
+| --- | --- |
+| `behavior_id` | 字符串；与 behaviors.csv 对应的唯一行为记录编号。 |
+| `source_class` | 枚举字符串；prior_coding 为既有编码保留记录，text_classifier_backfill 为本地文本分类器补编记录。 |
+| `source_detail` | 枚举字符串；prior_coding 细分为 retained_old_label（359,660）与 conflict123_retained_old_label（97）；text_classifier_backfill 细分为 new_local_model_prediction（237,205）与 new_local_model_prediction_conflict123（42）。不含人物或原始文本信息。 |
+
+## geography/：街区级地理分析输入
+
+`data/geography/` 包含 204 街区的 X 表（`X_204.csv`）、500 m/1,000 m 两口径的 408 行 X 表（`X_408.csv`）、主结局表（`Y_204.csv`）、按来源视频去重的敏感性结局表（`Y_source_unique_204.csv`），以及指标元数据（`geography_indicators.csv`）、结局定义与别名（`geography_outcomes.csv`）、指标分组（`geography_indicator_groups.csv`）和两份规则 JSON（`scale_protocol.json`、`statistical_duplicate_resolution.json`）。所有缺失值保留为缺失，不以零填补；全部字段、来源、年份、变换和建模角色见 [geography/README.md](geography/README.md)。
 
 ## scenes.jsonl.gz：关联场景记录
 

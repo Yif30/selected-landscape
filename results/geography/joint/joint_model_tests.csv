@@ -1,0 +1,4 @@
+﻿n_terms,wald,df_num,rank,f,p,overall_test_status,model_id,model_label,equations_p_lt_05,equations_tested,min_equation_p,model_signal_bonferroni_p,q_model_global,q_model_signal_bonferroni,保留,不保留—衰减,不保留—反转,不可估计,max_abs_deviation,n,provinces,equations,terms,candidate_pairs
+60,,0,0,,,not_estimable: coefficients exceed province clusters,scenes,S1–S4 场景份额,4,4,4.050932875363868e-14,1.6203731501455472e-13,,2.430559725218321e-13,3,10,5,0,0.10218556240293997,168,30,4,15,18
+64,,0,0,,,not_estimable: coefficients exceed province clusters,gini8,总体与七类要素曝光 Gini,6,8,1.6757875084023098e-08,1.3406300067218478e-07,,1.3406300067218478e-07,3,4,1,0,,187,30,8,8,8
+252,,0,0,,,not_estimable: coefficients exceed province clusters,behavior12,焦点与背景人物十二类行为份额,11,12,8.051662536437332e-20,9.661995043724797e-19,,2.8985985131174392e-18,0,36,13,0,0.22259162600780313,165,30,12,21,49

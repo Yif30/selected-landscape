@@ -1,0 +1,12 @@
+{
+  "rule": "same 204-block values including missingness within 1e-14 AND identical video controls",
+  "aliases": {
+    "focal_daily_4": "focal_behavior_4",
+    "focal_daily_5": "focal_behavior_5",
+    "focal_daily_6": "focal_behavior_6",
+    "background_daily_3": "background_behavior_3",
+    "background_daily_4": "background_behavior_4",
+    "background_daily_5": "background_behavior_5"
+  },
+  "unchanged": "all original Y labels available"
+}

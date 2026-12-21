@@ -1,0 +1,321 @@
+﻿term,factor,outcome,kind,layer,n,provinces,component,effect_pp
+log_density,log_density,focal_media_share,numeric,邻近环境,204,31,Digital production,4.035521137657608
+log_density,log_density,focal_media_share,numeric,邻近环境,204,31,Performance,-5.043048040009323
+log_density,log_density,focal_media_share,numeric,邻近环境,204,31,Other,0.00010144995581275322
+diversity,diversity,focal_media_share,numeric,邻近环境,204,31,Digital production,1.7262039786326886
+diversity,diversity,focal_media_share,numeric,邻近环境,204,31,Performance,-2.3229796742111115
+diversity,diversity,focal_media_share,numeric,邻近环境,204,31,Other,-3.600892730484255e-06
+commercial_share,commercial_share,focal_media_share,numeric,邻近环境,204,31,Digital production,0.6874920338177031
+commercial_share,commercial_share,focal_media_share,numeric,邻近环境,204,31,Performance,-1.0148020550528214
+commercial_share,commercial_share,focal_media_share,numeric,邻近环境,204,31,Other,8.963180312835527e-05
+tourism_share,tourism_share,focal_media_share,numeric,邻近环境,204,31,Digital production,-0.5630874289045058
+tourism_share,tourism_share,focal_media_share,numeric,邻近环境,204,31,Performance,-0.5131931306031493
+tourism_share,tourism_share,focal_media_share,numeric,邻近环境,204,31,Other,-1.6329998631725455e-05
+impervious_share,impervious_share,focal_media_share,numeric,邻近环境,198,31,Digital production,3.2259085274593957
+impervious_share,impervious_share,focal_media_share,numeric,邻近环境,198,31,Performance,-3.966766392773696
+impervious_share,impervious_share,focal_media_share,numeric,邻近环境,198,31,Other,7.330367659348716e-05
+water_share,water_share,focal_media_share,numeric,邻近环境,198,31,Digital production,0.3749537853400922
+water_share,water_share,focal_media_share,numeric,邻近环境,198,31,Performance,-0.20844758375568312
+water_share,water_share,focal_media_share,numeric,邻近环境,198,31,Other,-3.0054360934332542e-05
+vegetation_water_share,vegetation_water_share,focal_media_share,numeric,邻近环境,198,31,Digital production,-2.562868912898706
+vegetation_water_share,vegetation_water_share,focal_media_share,numeric,邻近环境,198,31,Performance,2.9278246827702707
+vegetation_water_share,vegetation_water_share,focal_media_share,numeric,邻近环境,198,31,Other,-5.303352826965993e-05
+log_junction_density,log_junction_density,focal_media_share,numeric,邻近环境,203,31,Digital production,3.9744844464724642
+log_junction_density,log_junction_density,focal_media_share,numeric,邻近环境,203,31,Performance,-4.169815614848568
+log_junction_density,log_junction_density,focal_media_share,numeric,邻近环境,203,31,Other,-1.9945521675504017e-05
+pedestrian_length_share,pedestrian_length_share,focal_media_share,numeric,邻近环境,203,31,Digital production,1.149936079621365
+pedestrian_length_share,pedestrian_length_share,focal_media_share,numeric,邻近环境,203,31,Performance,-1.0569511794741613
+pedestrian_length_share,pedestrian_length_share,focal_media_share,numeric,邻近环境,203,31,Other,0.00012445701157371073
+log_population_density,log_population_density,focal_media_share,numeric,邻近环境,108,29,Digital production,4.44045481823762
+log_population_density,log_population_density,focal_media_share,numeric,邻近环境,108,29,Performance,-7.2309334750693495
+log_population_density,log_population_density,focal_media_share,numeric,邻近环境,108,29,Other,9.186145040200812e-05
+log_nightlight,log_nightlight,focal_media_share,numeric,邻近环境,204,31,Digital production,3.559442203018664
+log_nightlight,log_nightlight,focal_media_share,numeric,邻近环境,204,31,Performance,-4.347067359765904
+log_nightlight,log_nightlight,focal_media_share,numeric,邻近环境,204,31,Other,0.00011983970747317331
+building_coverage,building_coverage,focal_media_share,numeric,邻近环境,194,30,Digital production,3.0265941355168393
+building_coverage,building_coverage,focal_media_share,numeric,邻近环境,194,30,Performance,-3.571056918350407
+building_coverage,building_coverage,focal_media_share,numeric,邻近环境,194,30,Other,3.8859997166718136e-05
+log_median_building_area,log_median_building_area,focal_media_share,numeric,邻近环境,193,30,Digital production,0.026641095927216404
+log_median_building_area,log_median_building_area,focal_media_share,numeric,邻近环境,193,30,Performance,-0.38355334842503536
+log_median_building_area,log_median_building_area,focal_media_share,numeric,邻近环境,193,30,Other,-2.2006584861368312e-05
+median_compactness,median_compactness,focal_media_share,numeric,邻近环境,193,30,Digital production,-0.23836969069422514
+median_compactness,median_compactness,focal_media_share,numeric,邻近环境,193,30,Performance,0.6364796196211326
+median_compactness,median_compactness,focal_media_share,numeric,邻近环境,193,30,Other,-4.1279341559497844e-05
+orientation_coherence4,orientation_coherence4,focal_media_share,numeric,邻近环境,193,30,Digital production,0.6886458209257966
+orientation_coherence4,orientation_coherence4,focal_media_share,numeric,邻近环境,193,30,Performance,-1.2599505601080578
+orientation_coherence4,orientation_coherence4,focal_media_share,numeric,邻近环境,193,30,Other,8.628799304005372e-05
+log_area_heterogeneity,log_area_heterogeneity,focal_media_share,numeric,邻近环境,193,30,Digital production,0.12854162719356058
+log_area_heterogeneity,log_area_heterogeneity,focal_media_share,numeric,邻近环境,193,30,Performance,0.3041541956518176
+log_area_heterogeneity,log_area_heterogeneity,focal_media_share,numeric,邻近环境,193,30,Other,8.744872806272527e-05
+log_building_density,log_building_density,focal_media_share,numeric,邻近环境,194,30,Digital production,2.4563818401652773
+log_building_density,log_building_density,focal_media_share,numeric,邻近环境,194,30,Performance,-2.978076917115055
+log_building_density,log_building_density,focal_media_share,numeric,邻近环境,194,30,Other,3.413576557601056e-05
+median_elongation,median_elongation,focal_media_share,numeric,邻近环境,193,30,Digital production,0.010453618323372368
+median_elongation,median_elongation,focal_media_share,numeric,邻近环境,193,30,Performance,-0.33841728871655785
+median_elongation,median_elongation,focal_media_share,numeric,邻近环境,193,30,Other,-3.600825723787262e-05
+log_nearest_centroid_distance,log_nearest_centroid_distance,focal_media_share,numeric,邻近环境,193,30,Digital production,-0.993146328792925
+log_nearest_centroid_distance,log_nearest_centroid_distance,focal_media_share,numeric,邻近环境,193,30,Performance,1.4691785965172777
+log_nearest_centroid_distance,log_nearest_centroid_distance,focal_media_share,numeric,邻近环境,193,30,Other,-1.2025011959879824e-05
+elevation_relief_m,elevation_relief_m,focal_media_share,numeric,邻近环境,204,31,Digital production,-1.9053530010948019
+elevation_relief_m,elevation_relief_m,focal_media_share,numeric,邻近环境,204,31,Performance,1.41714616305277
+elevation_relief_m,elevation_relief_m,focal_media_share,numeric,邻近环境,204,31,Other,5.162232479052801e-07
+mean_slope_deg,mean_slope_deg,focal_media_share,numeric,邻近环境,204,31,Digital production,-0.8651995665741168
+mean_slope_deg,mean_slope_deg,focal_media_share,numeric,邻近环境,204,31,Performance,0.25285479805615374
+mean_slope_deg,mean_slope_deg,focal_media_share,numeric,邻近环境,204,31,Other,4.861259823720581e-05
+mean_elevation_m,mean_elevation_m,focal_media_share,numeric,邻近环境,204,31,Digital production,-3.132002306736106
+mean_elevation_m,mean_elevation_m,focal_media_share,numeric,邻近环境,204,31,Performance,4.05353132241343
+mean_elevation_m,mean_elevation_m,focal_media_share,numeric,邻近环境,204,31,Other,-5.87611742332132e-05
+brand_share,brand_share,focal_media_share,numeric,邻近环境,202,31,Digital production,1.2691753016273044
+brand_share,brand_share,focal_media_share,numeric,邻近环境,202,31,Performance,-1.9377819914232166
+brand_share,brand_share,focal_media_share,numeric,邻近环境,202,31,Other,6.299224777179402e-05
+shape_street_network,morphology,focal_media_share,categorical,邻近环境,182,31,Digital production,3.213115524084017
+shape_street_network,morphology,focal_media_share,categorical,邻近环境,182,31,Performance,-3.2777878069605833
+shape_street_network,morphology,focal_media_share,categorical,邻近环境,182,31,Other,-0.00024675291030521113
+shape_node_cluster,morphology,focal_media_share,categorical,邻近环境,182,31,Digital production,0.33852078513531825
+shape_node_cluster,morphology,focal_media_share,categorical,邻近环境,182,31,Performance,0.23681174129385704
+shape_node_cluster,morphology,focal_media_share,categorical,邻近环境,182,31,Other,-0.0002882827015505811
+city_log_gdp_total,city_log_gdp_total,focal_media_share,numeric,城市背景,179,31,Digital production,4.241137967067603
+city_log_gdp_total,city_log_gdp_total,focal_media_share,numeric,城市背景,179,31,Performance,-4.254232993185447
+city_log_gdp_total,city_log_gdp_total,focal_media_share,numeric,城市背景,179,31,Other,5.0186262437429315e-05
+city_log_gdp_pc,city_log_gdp_pc,focal_media_share,numeric,城市背景,179,31,Digital production,2.7271102491571537
+city_log_gdp_pc,city_log_gdp_pc,focal_media_share,numeric,城市背景,179,31,Performance,-2.904262179371131
+city_log_gdp_pc,city_log_gdp_pc,focal_media_share,numeric,城市背景,179,31,Other,9.93722969611806e-06
+city_log_population,city_log_population,focal_media_share,numeric,城市背景,179,31,Digital production,4.277802468694295
+city_log_population,city_log_population,focal_media_share,numeric,城市背景,179,31,Performance,-4.209035724881826
+city_log_population,city_log_population,focal_media_share,numeric,城市背景,179,31,Other,6.209434553296012e-05
+city_primary_share,city_primary_share,focal_media_share,numeric,城市背景,179,31,Digital production,-2.6507809093405665
+city_primary_share,city_primary_share,focal_media_share,numeric,城市背景,179,31,Performance,1.726546282920563
+city_primary_share,city_primary_share,focal_media_share,numeric,城市背景,179,31,Other,-7.597954231696106e-05
+city_secondary_share,city_secondary_share,focal_media_share,numeric,城市背景,179,31,Digital production,-2.286335667104697
+city_secondary_share,city_secondary_share,focal_media_share,numeric,城市背景,179,31,Performance,3.528216827863978
+city_secondary_share,city_secondary_share,focal_media_share,numeric,城市背景,179,31,Other,2.6930521426509952e-05
+city_tertiary_share,city_tertiary_share,focal_media_share,numeric,城市背景,179,31,Digital production,3.6113002905933422
+city_tertiary_share,city_tertiary_share,focal_media_share,numeric,城市背景,179,31,Performance,-4.155479732597039
+city_tertiary_share,city_tertiary_share,focal_media_share,numeric,城市背景,179,31,Other,2.174090639883189e-05
+city_urban_share,city_urban_share,focal_media_share,numeric,城市背景,179,31,Digital production,4.0440958759515615
+city_urban_share,city_urban_share,focal_media_share,numeric,城市背景,179,31,Performance,-4.516613371844482
+city_urban_share,city_urban_share,focal_media_share,numeric,城市背景,179,31,Other,0.0001213372775249381
+prov_log_gdp_total,prov_log_gdp_total,focal_media_share,numeric,省级背景,204,31,Digital production,1.3411907647126107
+prov_log_gdp_total,prov_log_gdp_total,focal_media_share,numeric,省级背景,204,31,Performance,-1.4366046925657228
+prov_log_gdp_total,prov_log_gdp_total,focal_media_share,numeric,省级背景,204,31,Other,2.0858846158539716e-05
+prov_log_gdp_pc,prov_log_gdp_pc,focal_media_share,numeric,省级背景,204,31,Digital production,1.9185301366436678
+prov_log_gdp_pc,prov_log_gdp_pc,focal_media_share,numeric,省级背景,204,31,Performance,-2.169294179464856
+prov_log_gdp_pc,prov_log_gdp_pc,focal_media_share,numeric,省级背景,204,31,Other,-3.838915715819308e-05
+prov_log_population,prov_log_population,focal_media_share,numeric,省级背景,204,31,Digital production,0.5212598581536346
+prov_log_population,prov_log_population,focal_media_share,numeric,省级背景,204,31,Performance,-0.49801735169331285
+prov_log_population,prov_log_population,focal_media_share,numeric,省级背景,204,31,Other,4.4293899384496034e-05
+prov_primary_share,prov_primary_share,focal_media_share,numeric,省级背景,204,31,Digital production,-1.4720651432861451
+prov_primary_share,prov_primary_share,focal_media_share,numeric,省级背景,204,31,Performance,0.9578775963526737
+prov_primary_share,prov_primary_share,focal_media_share,numeric,省级背景,204,31,Other,-6.720907934781625e-06
+prov_secondary_share,prov_secondary_share,focal_media_share,numeric,省级背景,204,31,Digital production,-2.5715698075523745
+prov_secondary_share,prov_secondary_share,focal_media_share,numeric,省级背景,204,31,Performance,4.1458243996578386
+prov_secondary_share,prov_secondary_share,focal_media_share,numeric,省级背景,204,31,Other,9.102802471193227e-06
+prov_tertiary_share,prov_tertiary_share,focal_media_share,numeric,省级背景,204,31,Digital production,3.0318227088208074
+prov_tertiary_share,prov_tertiary_share,focal_media_share,numeric,省级背景,204,31,Performance,-4.056710453472757
+prov_tertiary_share,prov_tertiary_share,focal_media_share,numeric,省级背景,204,31,Other,-3.7215051086225325e-06
+prov_urban_share,prov_urban_share,focal_media_share,numeric,省级背景,204,31,Digital production,2.8564866170293635
+prov_urban_share,prov_urban_share,focal_media_share,numeric,省级背景,204,31,Performance,-3.650622923965061
+prov_urban_share,prov_urban_share,focal_media_share,numeric,省级背景,204,31,Other,5.638641672330864e-05
+prov_log_income_pc,prov_log_income_pc,focal_media_share,numeric,省级背景,204,31,Digital production,2.6543299539123137
+prov_log_income_pc,prov_log_income_pc,focal_media_share,numeric,省级背景,204,31,Performance,-3.2772489658241906
+prov_log_income_pc,prov_log_income_pc,focal_media_share,numeric,省级背景,204,31,Other,-4.857432580762571e-07
+log_density,log_density,background_everyday_share,numeric,邻近环境,204,31,Consumption,2.951773918490478
+log_density,log_density,background_everyday_share,numeric,邻近环境,204,31,Social interaction,-0.20558248845254207
+log_density,log_density,background_everyday_share,numeric,邻近环境,204,31,Rest,-0.006692249041108506
+log_density,log_density,background_everyday_share,numeric,邻近环境,204,31,Movement,1.3216573581114937
+log_density,log_density,background_everyday_share,numeric,邻近环境,204,31,Other,0.10368694289653788
+diversity,diversity,background_everyday_share,numeric,邻近环境,204,31,Consumption,0.18742875481878618
+diversity,diversity,background_everyday_share,numeric,邻近环境,204,31,Social interaction,0.07337175357410843
+diversity,diversity,background_everyday_share,numeric,邻近环境,204,31,Rest,0.09342208105854323
+diversity,diversity,background_everyday_share,numeric,邻近环境,204,31,Movement,1.5343917294207219
+diversity,diversity,background_everyday_share,numeric,邻近环境,204,31,Other,0.014190571374592481
+commercial_share,commercial_share,background_everyday_share,numeric,邻近环境,204,31,Consumption,1.4760696699961404
+commercial_share,commercial_share,background_everyday_share,numeric,邻近环境,204,31,Social interaction,-0.24894565170369842
+commercial_share,commercial_share,background_everyday_share,numeric,邻近环境,204,31,Rest,-0.3032936052139292
+commercial_share,commercial_share,background_everyday_share,numeric,邻近环境,204,31,Movement,1.4933737452794256
+commercial_share,commercial_share,background_everyday_share,numeric,邻近环境,204,31,Other,-0.00805698746387828
+tourism_share,tourism_share,background_everyday_share,numeric,邻近环境,204,31,Consumption,-0.6225605132147618
+tourism_share,tourism_share,background_everyday_share,numeric,邻近环境,204,31,Social interaction,0.08601039442478557
+tourism_share,tourism_share,background_everyday_share,numeric,邻近环境,204,31,Rest,0.35584789245002085
+tourism_share,tourism_share,background_everyday_share,numeric,邻近环境,204,31,Movement,-0.26705905105733807
+tourism_share,tourism_share,background_everyday_share,numeric,邻近环境,204,31,Other,-0.014640010931406357
+impervious_share,impervious_share,background_everyday_share,numeric,邻近环境,198,31,Consumption,2.8246906101268796
+impervious_share,impervious_share,background_everyday_share,numeric,邻近环境,198,31,Social interaction,-0.5058916068390706
+impervious_share,impervious_share,background_everyday_share,numeric,邻近环境,198,31,Rest,-0.15898535913341674
+impervious_share,impervious_share,background_everyday_share,numeric,邻近环境,198,31,Movement,1.3855773767615622
+impervious_share,impervious_share,background_everyday_share,numeric,邻近环境,198,31,Other,0.04559642033678449
+water_share,water_share,background_everyday_share,numeric,邻近环境,198,31,Consumption,-0.933103780737466
+water_share,water_share,background_everyday_share,numeric,邻近环境,198,31,Social interaction,0.26884068394188076
+water_share,water_share,background_everyday_share,numeric,邻近环境,198,31,Rest,0.10841864345114535
+water_share,water_share,background_everyday_share,numeric,邻近环境,198,31,Movement,1.1558501572824458
+water_share,water_share,background_everyday_share,numeric,邻近环境,198,31,Other,0.005622903763078255
+vegetation_water_share,vegetation_water_share,background_everyday_share,numeric,邻近环境,198,31,Consumption,-2.6551820589557003
+vegetation_water_share,vegetation_water_share,background_everyday_share,numeric,邻近环境,198,31,Social interaction,0.5737356796950992
+vegetation_water_share,vegetation_water_share,background_everyday_share,numeric,邻近环境,198,31,Rest,0.1604055105209161
+vegetation_water_share,vegetation_water_share,background_everyday_share,numeric,邻近环境,198,31,Movement,-0.5464867433560282
+vegetation_water_share,vegetation_water_share,background_everyday_share,numeric,邻近环境,198,31,Other,-0.020219212960409353
+log_junction_density,log_junction_density,background_everyday_share,numeric,邻近环境,203,31,Consumption,1.4680991348244798
+log_junction_density,log_junction_density,background_everyday_share,numeric,邻近环境,203,31,Social interaction,-0.4210927211410092
+log_junction_density,log_junction_density,background_everyday_share,numeric,邻近环境,203,31,Rest,0.17542835339658427
+log_junction_density,log_junction_density,background_everyday_share,numeric,邻近环境,203,31,Movement,2.0131701933945556
+log_junction_density,log_junction_density,background_everyday_share,numeric,邻近环境,203,31,Other,0.07578878622810639
+pedestrian_length_share,pedestrian_length_share,background_everyday_share,numeric,邻近环境,203,31,Consumption,-1.1042309303077689
+pedestrian_length_share,pedestrian_length_share,background_everyday_share,numeric,邻近环境,203,31,Social interaction,-0.3029705880839066
+pedestrian_length_share,pedestrian_length_share,background_everyday_share,numeric,邻近环境,203,31,Rest,0.4948090774758917
+pedestrian_length_share,pedestrian_length_share,background_everyday_share,numeric,邻近环境,203,31,Movement,2.0640661890527765
+pedestrian_length_share,pedestrian_length_share,background_everyday_share,numeric,邻近环境,203,31,Other,-0.0034109925080775105
+log_population_density,log_population_density,background_everyday_share,numeric,邻近环境,108,29,Consumption,1.7439349867145433
+log_population_density,log_population_density,background_everyday_share,numeric,邻近环境,108,29,Social interaction,-0.21594504112607302
+log_population_density,log_population_density,background_everyday_share,numeric,邻近环境,108,29,Rest,0.26169700222969916
+log_population_density,log_population_density,background_everyday_share,numeric,邻近环境,108,29,Movement,3.0633385701289315
+log_population_density,log_population_density,background_everyday_share,numeric,邻近环境,108,29,Other,0.10570183712841183
+log_nightlight,log_nightlight,background_everyday_share,numeric,邻近环境,204,31,Consumption,2.4357349596555706
+log_nightlight,log_nightlight,background_everyday_share,numeric,邻近环境,204,31,Social interaction,-0.19460954359872412
+log_nightlight,log_nightlight,background_everyday_share,numeric,邻近环境,204,31,Rest,0.048950706763141505
+log_nightlight,log_nightlight,background_everyday_share,numeric,邻近环境,204,31,Movement,0.7458579177666536
+log_nightlight,log_nightlight,background_everyday_share,numeric,邻近环境,204,31,Other,0.0643742344234443
+building_coverage,building_coverage,background_everyday_share,numeric,邻近环境,194,30,Consumption,1.7622354295287694
+building_coverage,building_coverage,background_everyday_share,numeric,邻近环境,194,30,Social interaction,-0.3667619407947147
+building_coverage,building_coverage,background_everyday_share,numeric,邻近环境,194,30,Rest,0.020615347737511162
+building_coverage,building_coverage,background_everyday_share,numeric,邻近环境,194,30,Movement,1.5400340155250203
+building_coverage,building_coverage,background_everyday_share,numeric,邻近环境,194,30,Other,0.07465619066657303
+log_median_building_area,log_median_building_area,background_everyday_share,numeric,邻近环境,193,30,Consumption,1.263746885767069
+log_median_building_area,log_median_building_area,background_everyday_share,numeric,邻近环境,193,30,Social interaction,-0.08812747097742679
+log_median_building_area,log_median_building_area,background_everyday_share,numeric,邻近环境,193,30,Rest,-0.1040218988290991
+log_median_building_area,log_median_building_area,background_everyday_share,numeric,邻近环境,193,30,Movement,-1.571991695394847
+log_median_building_area,log_median_building_area,background_everyday_share,numeric,邻近环境,193,30,Other,-0.015800957384648
+median_compactness,median_compactness,background_everyday_share,numeric,邻近环境,193,30,Consumption,-2.9245478858916285
+median_compactness,median_compactness,background_everyday_share,numeric,邻近环境,193,30,Social interaction,0.17419098492576235
+median_compactness,median_compactness,background_everyday_share,numeric,邻近环境,193,30,Rest,0.3149540457630173
+median_compactness,median_compactness,background_everyday_share,numeric,邻近环境,193,30,Movement,2.4216387106764725
+median_compactness,median_compactness,background_everyday_share,numeric,邻近环境,193,30,Other,0.007444863730289587
+orientation_coherence4,orientation_coherence4,background_everyday_share,numeric,邻近环境,193,30,Consumption,1.913486804580921
+orientation_coherence4,orientation_coherence4,background_everyday_share,numeric,邻近环境,193,30,Social interaction,-0.3893899006819469
+orientation_coherence4,orientation_coherence4,background_everyday_share,numeric,邻近环境,193,30,Rest,-0.2504645812625215
+orientation_coherence4,orientation_coherence4,background_everyday_share,numeric,邻近环境,193,30,Movement,-0.08019587581968039
+orientation_coherence4,orientation_coherence4,background_everyday_share,numeric,邻近环境,193,30,Other,0.02950006703068147
+log_area_heterogeneity,log_area_heterogeneity,background_everyday_share,numeric,邻近环境,193,30,Consumption,2.2546144180211187
+log_area_heterogeneity,log_area_heterogeneity,background_everyday_share,numeric,邻近环境,193,30,Social interaction,0.20528270982839267
+log_area_heterogeneity,log_area_heterogeneity,background_everyday_share,numeric,邻近环境,193,30,Rest,-0.3102925354502133
+log_area_heterogeneity,log_area_heterogeneity,background_everyday_share,numeric,邻近环境,193,30,Movement,-3.7580551492780363
+log_area_heterogeneity,log_area_heterogeneity,background_everyday_share,numeric,邻近环境,193,30,Other,0.011265348811225217
+log_building_density,log_building_density,background_everyday_share,numeric,邻近环境,194,30,Consumption,0.7733179947501162
+log_building_density,log_building_density,background_everyday_share,numeric,邻近环境,194,30,Social interaction,-0.2918261660531903
+log_building_density,log_building_density,background_everyday_share,numeric,邻近环境,194,30,Rest,0.16209247674342453
+log_building_density,log_building_density,background_everyday_share,numeric,邻近环境,194,30,Movement,2.4169162351204756
+log_building_density,log_building_density,background_everyday_share,numeric,邻近环境,194,30,Other,0.0747335970020784
+median_elongation,median_elongation,background_everyday_share,numeric,邻近环境,193,30,Consumption,2.2915153957909085
+median_elongation,median_elongation,background_everyday_share,numeric,邻近环境,193,30,Social interaction,-0.10648587563644853
+median_elongation,median_elongation,background_everyday_share,numeric,邻近环境,193,30,Rest,-0.20207080384778126
+median_elongation,median_elongation,background_everyday_share,numeric,邻近环境,193,30,Movement,-2.0306411175938828
+median_elongation,median_elongation,background_everyday_share,numeric,邻近环境,193,30,Other,-0.05930489047498206
+log_nearest_centroid_distance,log_nearest_centroid_distance,background_everyday_share,numeric,邻近环境,193,30,Consumption,0.9984034565152304
+log_nearest_centroid_distance,log_nearest_centroid_distance,background_everyday_share,numeric,邻近环境,193,30,Social interaction,0.40352819412165813
+log_nearest_centroid_distance,log_nearest_centroid_distance,background_everyday_share,numeric,邻近环境,193,30,Rest,-0.2643797796903058
+log_nearest_centroid_distance,log_nearest_centroid_distance,background_everyday_share,numeric,邻近环境,193,30,Movement,-3.364767295196462
+log_nearest_centroid_distance,log_nearest_centroid_distance,background_everyday_share,numeric,邻近环境,193,30,Other,-0.027618703288985375
+elevation_relief_m,elevation_relief_m,background_everyday_share,numeric,邻近环境,204,31,Consumption,-1.7793134581412333
+elevation_relief_m,elevation_relief_m,background_everyday_share,numeric,邻近环境,204,31,Social interaction,0.263594848904422
+elevation_relief_m,elevation_relief_m,background_everyday_share,numeric,邻近环境,204,31,Rest,0.13477462876021343
+elevation_relief_m,elevation_relief_m,background_everyday_share,numeric,邻近环境,204,31,Movement,-0.8582680781688813
+elevation_relief_m,elevation_relief_m,background_everyday_share,numeric,邻近环境,204,31,Other,-0.0024629773069523415
+mean_slope_deg,mean_slope_deg,background_everyday_share,numeric,邻近环境,204,31,Consumption,-1.4721825245541158
+mean_slope_deg,mean_slope_deg,background_everyday_share,numeric,邻近环境,204,31,Social interaction,0.12335175457186982
+mean_slope_deg,mean_slope_deg,background_everyday_share,numeric,邻近环境,204,31,Rest,0.13649453350034144
+mean_slope_deg,mean_slope_deg,background_everyday_share,numeric,邻近环境,204,31,Movement,-0.08077916878670567
+mean_slope_deg,mean_slope_deg,background_everyday_share,numeric,邻近环境,204,31,Other,0.008984922381651115
+mean_elevation_m,mean_elevation_m,background_everyday_share,numeric,邻近环境,204,31,Consumption,-1.4651439109084627
+mean_elevation_m,mean_elevation_m,background_everyday_share,numeric,邻近环境,204,31,Social interaction,0.43218772855798887
+mean_elevation_m,mean_elevation_m,background_everyday_share,numeric,邻近环境,204,31,Rest,-0.0022893914070988156
+mean_elevation_m,mean_elevation_m,background_everyday_share,numeric,邻近环境,204,31,Movement,-2.3780155238917
+mean_elevation_m,mean_elevation_m,background_everyday_share,numeric,邻近环境,204,31,Other,-0.01124964331507386
+brand_share,brand_share,background_everyday_share,numeric,邻近环境,202,31,Consumption,1.6699238299945112
+brand_share,brand_share,background_everyday_share,numeric,邻近环境,202,31,Social interaction,-0.005158541244773355
+brand_share,brand_share,background_everyday_share,numeric,邻近环境,202,31,Rest,-0.3207353240081897
+brand_share,brand_share,background_everyday_share,numeric,邻近环境,202,31,Movement,-0.062360425140282005
+brand_share,brand_share,background_everyday_share,numeric,邻近环境,202,31,Other,0.01768388585303138
+shape_street_network,morphology,background_everyday_share,categorical,邻近环境,182,31,Consumption,0.44582990654469473
+shape_street_network,morphology,background_everyday_share,categorical,邻近环境,182,31,Social interaction,-0.2258409188203952
+shape_street_network,morphology,background_everyday_share,categorical,邻近环境,182,31,Rest,0.25229975820554873
+shape_street_network,morphology,background_everyday_share,categorical,邻近环境,182,31,Movement,2.4948289557817938
+shape_street_network,morphology,background_everyday_share,categorical,邻近环境,182,31,Other,0.05620111139278704
+shape_node_cluster,morphology,background_everyday_share,categorical,邻近环境,182,31,Consumption,-0.565625979144245
+shape_node_cluster,morphology,background_everyday_share,categorical,邻近环境,182,31,Social interaction,0.7046371958724625
+shape_node_cluster,morphology,background_everyday_share,categorical,邻近环境,182,31,Rest,0.20215457517424829
+shape_node_cluster,morphology,background_everyday_share,categorical,邻近环境,182,31,Movement,-4.549899449516286
+shape_node_cluster,morphology,background_everyday_share,categorical,邻近环境,182,31,Other,-0.00044087950267441975
+city_log_gdp_total,city_log_gdp_total,background_everyday_share,numeric,城市背景,179,31,Consumption,-0.5397728143642835
+city_log_gdp_total,city_log_gdp_total,background_everyday_share,numeric,城市背景,179,31,Social interaction,-0.25583312845728395
+city_log_gdp_total,city_log_gdp_total,background_everyday_share,numeric,城市背景,179,31,Rest,0.4445383631973361
+city_log_gdp_total,city_log_gdp_total,background_everyday_share,numeric,城市背景,179,31,Movement,2.881038477497878
+city_log_gdp_total,city_log_gdp_total,background_everyday_share,numeric,城市背景,179,31,Other,0.08293458544955998
+city_log_gdp_pc,city_log_gdp_pc,background_everyday_share,numeric,城市背景,179,31,Consumption,-0.20702219101329544
+city_log_gdp_pc,city_log_gdp_pc,background_everyday_share,numeric,城市背景,179,31,Social interaction,-0.2102493053728247
+city_log_gdp_pc,city_log_gdp_pc,background_everyday_share,numeric,城市背景,179,31,Rest,0.3895660826525815
+city_log_gdp_pc,city_log_gdp_pc,background_everyday_share,numeric,城市背景,179,31,Movement,2.400583075050461
+city_log_gdp_pc,city_log_gdp_pc,background_everyday_share,numeric,城市背景,179,31,Other,0.053409440942848704
+city_log_population,city_log_population,background_everyday_share,numeric,城市背景,179,31,Consumption,-0.6097571098230193
+city_log_population,city_log_population,background_everyday_share,numeric,城市背景,179,31,Social interaction,-0.2358348833979
+city_log_population,city_log_population,background_everyday_share,numeric,城市背景,179,31,Rest,0.39646037725058353
+city_log_population,city_log_population,background_everyday_share,numeric,城市背景,179,31,Movement,2.630560653860543
+city_log_population,city_log_population,background_everyday_share,numeric,城市背景,179,31,Other,0.0837297807668271
+city_primary_share,city_primary_share,background_everyday_share,numeric,城市背景,179,31,Consumption,1.570274124832935
+city_primary_share,city_primary_share,background_everyday_share,numeric,城市背景,179,31,Social interaction,0.060509475659779724
+city_primary_share,city_primary_share,background_everyday_share,numeric,城市背景,179,31,Rest,-0.3338194513702076
+city_primary_share,city_primary_share,background_everyday_share,numeric,城市背景,179,31,Movement,-1.8581312252355948
+city_primary_share,city_primary_share,background_everyday_share,numeric,城市背景,179,31,Other,-0.04681086106638304
+city_secondary_share,city_secondary_share,background_everyday_share,numeric,城市背景,179,31,Consumption,-1.2687669869745632
+city_secondary_share,city_secondary_share,background_everyday_share,numeric,城市背景,179,31,Social interaction,-0.02954344524881519
+city_secondary_share,city_secondary_share,background_everyday_share,numeric,城市背景,179,31,Rest,-0.05213877208692444
+city_secondary_share,city_secondary_share,background_everyday_share,numeric,城市背景,179,31,Movement,-0.3976060119206338
+city_secondary_share,city_secondary_share,background_everyday_share,numeric,城市背景,179,31,Other,-0.04110084417559227
+city_tertiary_share,city_tertiary_share,background_everyday_share,numeric,城市背景,179,31,Consumption,0.18821001583314473
+city_tertiary_share,city_tertiary_share,background_everyday_share,numeric,城市背景,179,31,Social interaction,-0.0101341404616775
+city_tertiary_share,city_tertiary_share,background_everyday_share,numeric,城市背景,179,31,Rest,0.24701021668502043
+city_tertiary_share,city_tertiary_share,background_everyday_share,numeric,城市背景,179,31,Movement,1.4709849503287002
+city_tertiary_share,city_tertiary_share,background_everyday_share,numeric,城市背景,179,31,Other,0.06476260826748867
+city_urban_share,city_urban_share,background_everyday_share,numeric,城市背景,179,31,Consumption,1.1588507910525725
+city_urban_share,city_urban_share,background_everyday_share,numeric,城市背景,179,31,Social interaction,-0.37757578783970047
+city_urban_share,city_urban_share,background_everyday_share,numeric,城市背景,179,31,Rest,0.2868243238014113
+city_urban_share,city_urban_share,background_everyday_share,numeric,城市背景,179,31,Movement,1.8265086008407692
+city_urban_share,city_urban_share,background_everyday_share,numeric,城市背景,179,31,Other,0.030603487974285182
+prov_log_gdp_total,prov_log_gdp_total,background_everyday_share,numeric,省级背景,204,31,Consumption,-0.954079942240794
+prov_log_gdp_total,prov_log_gdp_total,background_everyday_share,numeric,省级背景,204,31,Social interaction,-0.2810407508308545
+prov_log_gdp_total,prov_log_gdp_total,background_everyday_share,numeric,省级背景,204,31,Rest,0.06968875144682854
+prov_log_gdp_total,prov_log_gdp_total,background_everyday_share,numeric,省级背景,204,31,Movement,3.119244101248516
+prov_log_gdp_total,prov_log_gdp_total,background_everyday_share,numeric,省级背景,204,31,Other,-0.0004205641835565605
+prov_log_gdp_pc,prov_log_gdp_pc,background_everyday_share,numeric,省级背景,204,31,Consumption,-1.4665757273356805
+prov_log_gdp_pc,prov_log_gdp_pc,background_everyday_share,numeric,省级背景,204,31,Social interaction,-0.19799620142065236
+prov_log_gdp_pc,prov_log_gdp_pc,background_everyday_share,numeric,省级背景,204,31,Rest,0.3820009248234326
+prov_log_gdp_pc,prov_log_gdp_pc,background_everyday_share,numeric,省级背景,204,31,Movement,3.1992650014682855
+prov_log_gdp_pc,prov_log_gdp_pc,background_everyday_share,numeric,省级背景,204,31,Other,0.047034641498269615
+prov_log_population,prov_log_population,background_everyday_share,numeric,省级背景,204,31,Consumption,-0.33203014018593086
+prov_log_population,prov_log_population,background_everyday_share,numeric,省级背景,204,31,Social interaction,-0.21926511484416464
+prov_log_population,prov_log_population,background_everyday_share,numeric,省级背景,204,31,Rest,-0.11757997719644916
+prov_log_population,prov_log_population,background_everyday_share,numeric,省级背景,204,31,Movement,1.9181849782626947
+prov_log_population,prov_log_population,background_everyday_share,numeric,省级背景,204,31,Other,-0.024886598589759182
+prov_primary_share,prov_primary_share,background_everyday_share,numeric,省级背景,204,31,Consumption,2.3650378537115158
+prov_primary_share,prov_primary_share,background_everyday_share,numeric,省级背景,204,31,Social interaction,0.27814553308800155
+prov_primary_share,prov_primary_share,background_everyday_share,numeric,省级背景,204,31,Rest,-0.21844741987391345
+prov_primary_share,prov_primary_share,background_everyday_share,numeric,省级背景,204,31,Movement,-2.903289508948793
+prov_primary_share,prov_primary_share,background_everyday_share,numeric,省级背景,204,31,Other,-0.04104088980504013
+prov_secondary_share,prov_secondary_share,background_everyday_share,numeric,省级背景,204,31,Consumption,-1.4864757712176753
+prov_secondary_share,prov_secondary_share,background_everyday_share,numeric,省级背景,204,31,Social interaction,0.025207887426178327
+prov_secondary_share,prov_secondary_share,background_everyday_share,numeric,省级背景,204,31,Rest,-0.2690111896900817
+prov_secondary_share,prov_secondary_share,background_everyday_share,numeric,省级背景,204,31,Movement,-1.0397183489100263
+prov_secondary_share,prov_secondary_share,background_everyday_share,numeric,省级背景,204,31,Other,-0.058564719444542356
+prov_tertiary_share,prov_tertiary_share,background_everyday_share,numeric,省级背景,204,31,Consumption,-0.11928027696216871
+prov_tertiary_share,prov_tertiary_share,background_everyday_share,numeric,省级背景,204,31,Social interaction,-0.18404480139795892
+prov_tertiary_share,prov_tertiary_share,background_everyday_share,numeric,省级背景,204,31,Rest,0.35631500061013527
+prov_tertiary_share,prov_tertiary_share,background_everyday_share,numeric,省级背景,204,31,Movement,2.5809356131947627
+prov_tertiary_share,prov_tertiary_share,background_everyday_share,numeric,省级背景,204,31,Other,0.07376029648137816
+prov_urban_share,prov_urban_share,background_everyday_share,numeric,省级背景,204,31,Consumption,-0.20556766354844322
+prov_urban_share,prov_urban_share,background_everyday_share,numeric,省级背景,204,31,Social interaction,-0.46109910360806816
+prov_urban_share,prov_urban_share,background_everyday_share,numeric,省级背景,204,31,Rest,0.3412398598176873
+prov_urban_share,prov_urban_share,background_everyday_share,numeric,省级背景,204,31,Movement,3.1843370882109654
+prov_urban_share,prov_urban_share,background_everyday_share,numeric,省级背景,204,31,Other,0.029248221082764647
+prov_log_income_pc,prov_log_income_pc,background_everyday_share,numeric,省级背景,204,31,Consumption,-1.1118577513079766
+prov_log_income_pc,prov_log_income_pc,background_everyday_share,numeric,省级背景,204,31,Social interaction,-0.2915180704329676
+prov_log_income_pc,prov_log_income_pc,background_everyday_share,numeric,省级背景,204,31,Rest,0.41570590366098514
+prov_log_income_pc,prov_log_income_pc,background_everyday_share,numeric,省级背景,204,31,Movement,3.792411121905856
+prov_log_income_pc,prov_log_income_pc,background_everyday_share,numeric,省级背景,204,31,Other,0.054214610132632554

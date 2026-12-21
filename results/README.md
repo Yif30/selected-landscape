@@ -1,6 +1,13 @@
 # 分析设计、估计量与模型结果
 
-本目录保存由公开数据表计算的回归输入、元素暴露排序、环境组成、统计模型系数及概率对比、行为转移分母和重复抽样结果。直接用于图 1–3 的汇总表位于 [figure_data/](../figure_data/README.md)。
+本目录保存由公开数据表计算的回归输入、元素暴露排序、环境组成、统计模型系数及概率对比、行为转移分母和重复抽样结果，以及地理尺度模型、分类器评估、SI 支持表和 S2 验证结果。直接用于图 1–4 的汇总表位于 [figure_data/](../figure_data/README.md)。
+
+| 子目录/文件 | 用途与字段说明 |
+| --- | --- |
+| [geography/](geography/README.md) | 三尺度比较、单指标主检验与敏感性、形态对比、来源唯一敏感性；[joint/](geography/joint/README.md) 为三个联合模型系统及 84 项探索性维度检验 |
+| [SI/](SI/README.md) | SI Tables S1–S6 展示表、重复视频敏感性表与清单 |
+| [classification/](classification/README.md) | 本地文本分类器的训练拆分、预测补编、评估汇总与阈值网格 |
+| [S2_scene_form_validation/](S2_scene_form_validation/README.md) | S2 场景形式分类验证的全量汇总（16 个实验×阈值行）与分省结果（248 行） |
 
 CSV 使用带 BOM 的 UTF-8 编码；JSON 为 UTF-8 文本。数据编号按字符串读取。角色数据值为 focal、background，模型展示标签为 Focal、Background，内部 role_code 的 main 对应 focal。
 
@@ -10,7 +17,7 @@ CSV 使用带 BOM 的 UTF-8 编码；JSON 为 UTF-8 文本。数据编号按字�
 
 元素均衡抽样使用具有四类有元素场景的街区，每类配额为四类可用场景数的最小值与 50 的较小者。元素出现比例与优势稳定性汇总 100 次重复。分类器按街区划分训练测试，暴露排序使用公开整体语料。Jaccard 抽样使用全部 S1–S4 场景，包括没有公开环境元素的场景；每街区每类场景均至少满足最大抽样深度 20，汇总 50 次重复，环境并集为空时相似度取 0。重复区间采用经验百分位数。
 
-相邻角色观测转移分配集合对总质量 1，再归并六类行为。outgoing_weight 为矩阵行归一化前的分母。估计定义、实际样本设计及各字段见下文。
+相邻角色观测转移分配集合对总质量 1，再归并六类行为。`outgoing_weight` 为矩阵行归一化前的分母。地理分析以街区为分析单位，缺失值不填补；三尺度模型使用同一结局三层共同完整样本，单指标主检验族仅计 63 个独立结局（6 个统计重复别名不重复计数），联合候选与探索性 84 项检验分开报告。估计定义、实际样本设计及各字段见下文与各子目录 README。
 
 ## 文件内容
 
@@ -39,6 +46,14 @@ CSV 使用带 BOM 的 UTF-8 编码；JSON 为 UTF-8 文本。数据编号按字�
 | [stable_element_candidates.csv](stable_element_candidates.csv) | 代表性元素选择表；每类场景保留最多 15 个符合出现比例和优势稳定性条件的元素，绘图从每类取前三个。 | CSV 表格 |
 | [transition_support.csv](transition_support.csv) | 角色分层行为转移矩阵的起点权重与视频内相邻角色观测连接数，供理解六类转移矩阵的归一化分母。 | CSV 表格 |
 | [README.md](README.md) | 目录用途、文件关系和字段定义 | Markdown 文本 |
+
+## 子目录与扩展结果
+
+- **地理模型（`results/geography/`）**：`scale_comparison.csv` 含 63 独立结局 × 3 层 = 189 行预测/检验结果；`scale_best_layer_by_outcome.csv` 汇总每结局预测最优层（邻近 38 / 城市 18 / 省级 7，优于基线 30 / 6 / 3）；`scale_common_samples.csv`、`scale_provincial_predictions.csv`、`scale_training_audit.json.gz` 记录共同样本和留省预测审计。`single_indicator_all.csv`（4,847 行含 own_available 与 same-core cohort 等模型，主检验 2,453 项）中 `single_indicator_global_supported.csv` 为 197 项 `q_global < 0.05`；`sensitivity_classification.csv`（197 项）与 `sensitivity_priority.csv`（84 项优先）记录敏感性检查；`morphology_contrasts.csv` 为形态两对比的 252 行长表，供 Fig. 4 使用。`joint/joint_candidate_univariate_vs_joint.csv` 为 75 项候选（18/8/49）的单指标—联合对比，`joint_retained.csv` 为 6 项保留，`joint_candidate_status_counts.csv` 汇总为 6 保留 / 50 不保留—衰减 / 19 不保留—反转 / 0 不可估计（`Fig4b_candidates.csv` 作为最终图 4a 的输入，将反转进一步分为 18 项不显著反转与 1 项显著反转）；`joint_model_tests.csv`、`joint_term_tests.csv`、`joint_coefficients.csv`、`joint_coefficients_ame.csv`、`joint_ame.csv` 给出完整模型系数与平均边际效应；`joint_equation_tests.csv`、`joint_fit_diagnostics.csv`、`joint_sample_*.csv`、`joint_collinearity_vif.csv`、`joint_outcome_constraints.csv` 与 `joint_composition_consistency.csv` 为约束、样本与诊断。`exploratory_geographic_dimension_tests_84.csv` 单独给出 84 项探索性联合检验（BH 于这 84 项内）。
+- **SI 支持表（`results/SI/`）**：`TableS1_manual_review_summary.csv` 为匿名汇总（7 个字段，4,595 场景位置、9,190 次有效评分、400 视频、40 街区）；`TableS2_scene_form_validation.csv` 为 10 行 S2 展示（A–D × 两个阈值）；`TableS3_geography_indicator_groups.csv` 为 13 组；`TableS4_scale_comparison_display.csv` 为 15 展示结局 × 3 尺度 + 2 汇总行；`TableS5_joint_model_candidates_summary.csv` 为 3 个联合模型系统；`TableS6_joint_retained_and_reversed.csv` 为 6 项保留 + 1 项显著反转。`duplicate_video_sensitivity.csv` / `_notes.json` 给出 S2 份额 67.1 / 67.2 / 67.1% 与 top80 1,623 / 1,616 / 1,624 等重复/未匹配口径结果。
+- **分类器（`results/classification/`）**：`split_summary.json`、`prediction_summary.json`、`model_evaluation_summary.json`、`threshold_grid_validation.csv` 均为聚合结果，不含原始文本或模型权重。
+- **S2 验证（`results/S2_scene_form_validation/`）**：`summary.csv`（16 行，实验 A–D 与阈值）与 `regions.csv`（248 行）为归档全量 100 块重复/10 省重复输出，由 `code/16_scene_form_sensitivity.py` 生成；S2 保留超机会 macro-F1 增益 99.8%（全样本排序）与 99.6%（严格留省清除共享来源视频），主份额 67.1%。轻量测试输出位于独立 smoke 目录，不写入本发布目录。
+- **图 4 输入（`figure_data/Fig4/`）**：`Fig4a_scale_grid.csv` 189 行；`Fig4b_candidates.csv` 75 行；`Fig4c_net_effects.csv` 80 行（40 个预测指标/形态对比 × 2 角色功能结局）；`Fig4d_behavior_components.csv` 320 行（focal 40 项净效应 × Digital production/Performance/Other 3 分项 + background 40 项 × Consumption/Social interaction/Rest/Movement/Other 5 分项）；`Fig4e_sample_audit.csv` 80 行；`Fig4_outcome_coverage.csv` 69 行。详细字段见 [figure_data/Fig4/README.md](../figure_data/Fig4/README.md)。
 
 ## scene_environment_shares.csv
 

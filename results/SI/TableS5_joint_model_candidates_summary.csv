@@ -1,0 +1,4 @@
+﻿model_id,model_display,outcomes_count,predictors_count,blocks,provinces,pairs_tested,priority_pairs,cities
+scenes,4 scene shares,4,15,168,30,18,8,108
+gini8,8 exposure Gini coefficients,8,8,187,30,8,2,126
+behavior12,12 behavior shares by role,12,21,165,30,49,18,106

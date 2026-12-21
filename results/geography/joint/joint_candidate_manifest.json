@@ -1,0 +1,22 @@
+{
+  "global_supported_pairs": 197,
+  "priority_pairs": 84,
+  "core_supported_pairs": 75,
+  "noncore_supported_pairs": 14,
+  "primary_candidate_pairs": 75,
+  "model_counts": {
+    "scenes": 18,
+    "gini8": 8,
+    "behavior12": 49
+  },
+  "priority_model_counts": {
+    "scenes": 8,
+    "gini8": 2,
+    "behavior12": 18
+  },
+  "noncore_model_counts": {
+    "scenes": 4,
+    "gini8": 3,
+    "behavior12": 7
+  }
+}

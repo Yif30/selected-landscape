@@ -1,0 +1,14 @@
+﻿indicator_group,source_definition,blocks,predictors,n_indicators,terms
+POI density and diversity,"Points of interest (POIs), Dec. 2025. Density per km² and normalized entropy for 14 categories.",204,2,2,log_density|diversity
+Commercial and tourism shares,Proportions of POIs devoted to commerce or tourism services.,204,2,2,commercial_share|tourism_share
+Branded food outlets,Share of catering POIs on the 2025 brand list.,202,1,1,brand_share
+"Impervious surface, water, and vegetation plus water","Area shares from the China Land Cover Dataset (2025), with at least 95% valid coverage.",198,3,3,impervious_share|water_share|vegetation_water_share
+Junction density and pedestrian road share,"OpenStreetMap, Jan. 2025. Junctions per km² and pedestrian share of road length.",203,2,2,log_junction_density|pedestrian_length_share
+Population density,"WorldPop (2025), full buffer coverage required.",108,0,1,log_population_density
+Nighttime light,"NASA Black Marble VNP46A4 (2025), mean radiance within 1 km.",204,1,1,log_nightlight
+Building coverage and density,Building footprints (2022). Fraction of land covered and number of buildings per km².,194,2,2,building_coverage|log_building_density
+"Building size, shape, orientation, and spacing","Median area, compactness, elongation, orientation coherence, variation in log area, and median distance to the nearest centroid.",193,6,6,log_median_building_area|median_compactness|orientation_coherence4|log_area_heterogeneity|median_elongation|log_nearest_centroid_distance
+"Relief, slope, and elevation","Copernicus GLO-30 (2021). 95th minus 5th elevation percentile, mean slope and elevation.",204,3,3,elevation_relief_m|mean_slope_deg|mean_elevation_m
+Street layout,"Linear street, street network, or node cluster. Other layouts were excluded from this test.",182,0,1,morphology
+City economy and population,"China City Statistical Yearbook 2025 (2024 data). GDP, GDP per capita, population, three sector shares, and urbanization.",179,5,7,city_log_gdp_total|city_log_gdp_pc|city_log_population|city_primary_share|city_secondary_share|city_tertiary_share|city_urban_share
+Provincial economy and population,China Statistical Yearbook 2026 (2025 data). City indicators plus per capita income.,204,6,8,prov_log_gdp_total|prov_log_gdp_pc|prov_log_population|prov_primary_share|prov_secondary_share|prov_tertiary_share|prov_urban_share|prov_log_income_pc

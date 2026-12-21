@@ -1,0 +1,45 @@
+{
+  "blocks": 204,
+  "outcome_registry_rows": 69,
+  "distinct_Y": 63,
+  "aliases_generated": {
+    "focal_daily_4": "focal_behavior_4",
+    "focal_daily_5": "focal_behavior_5",
+    "focal_daily_6": "focal_behavior_6",
+    "background_daily_3": "background_behavior_3",
+    "background_daily_4": "background_behavior_4",
+    "background_daily_5": "background_behavior_5"
+  },
+  "aliases_match_selected": true,
+  "source_unique_shared_source_keys": 370,
+  "Y_main_vs_selected": {
+    "available": true,
+    "shape_generated": [
+      204,
+      121
+    ],
+    "shape_selected": [
+      204,
+      121
+    ],
+    "columns_identical": true,
+    "all_values_within_1e-12": true,
+    "mismatched_columns": [],
+    "max_abs_diff": 2.2737367544323206e-13
+  },
+  "Y_source_unique_vs_selected": {
+    "available": true,
+    "shape_generated": [
+      204,
+      121
+    ],
+    "shape_selected": [
+      204,
+      121
+    ],
+    "columns_identical": true,
+    "all_values_within_1e-12": true,
+    "mismatched_columns": [],
+    "max_abs_diff": 2.2737367544323206e-13
+  }
+}
