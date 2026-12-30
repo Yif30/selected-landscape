@@ -19,6 +19,14 @@ def check_data():
     assert sizes.eq(v.classified_scene_count.astype(int)).all()
     groups = v.loc[sizes.gt(0), "source_group"]
     assert (len(groups), groups.eq("").sum(), groups[groups != ""].nunique()) == (42076, 220, 37894)
+    ids = read("data/douyin_video_ids.csv.gz", dtype=str, keep_default_na=False)
+    assert list(ids.columns) == ["video_id", "douyin_video_id"]
+    assert ids.video_id.is_unique and ids.douyin_video_id.str.fullmatch(r"[0-9]{19}").all()
+    matched = v.loc[sizes.gt(0) & v.source_group.ne(""), ["video_id", "source_group"]]
+    assert len(ids) == len(matched) == 41856 and ids.douyin_video_id.nunique() == 37894
+    links = matched.merge(ids, on="video_id", validate="1:1")
+    assert len(links) == len(ids)
+    assert len(links[["source_group", "douyin_video_id"]].drop_duplicates()) == 37894
     assert s.video_id.map(v.set_index("video_id").block_id).eq(s.block_id).all()
     assert len(s) == 459487 and round(s.duration_seconds.sum()/3600, 1) == 898.1
     shares = s.groupby("scene").duration_seconds.sum() / s.duration_seconds.sum()
@@ -76,8 +84,25 @@ def check_models():
                                net.estimate_pp,atol=1e-9)
     print("Geographic predictions, adjusted tests and decomposition verified.")
 
+
+def check_s7():
+    folder = Path("results/SI")
+    a = read(folder/"TableS7A_jaccard_by_POI_density.csv").set_index("scene")
+    b = read(folder/"TableS7B_scene_and_exposure_pct.csv").set_index("measure")
+    c = read(folder/"TableS7C_focal_media_contributions.csv").set_index("class_or_subtype")
+    assert a.shape == (4, 4) and b.shape == (10, 5) and c.shape == (10, 2)
+    assert round(100 * (a.loc["S3", "Q4"] / a.loc["S2", "Q4"] - 1)) == 39
+    np.testing.assert_allclose(b.iloc[:4, 1:].sum(), 100, atol=1e-8)
+    for start, end in [(0, 4), (4, 9)]:
+        np.testing.assert_allclose(c.iloc[start + 1:end].sum(), c.iloc[start], atol=1e-8)
+    net = read("figure_data/Fig4/Fig4b_net_effects.csv")
+    ref = net[(net.term == "city_log_population") & (net.outcome == "focal_media_share")]
+    np.testing.assert_allclose(c.iloc[-1].contribution_pp_per_sd, ref.estimate_pp.item(), atol=1e-8)
+    print("Table S7 contrasts and component totals verified.")
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run verification without Python optimization.")
     check_data()
     check_models()
+    check_s7()

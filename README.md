@@ -15,10 +15,10 @@ python code/run_all.py --verify
 python code/run_all.py --figures-only
 ```
 
-Run `python code/run_all.py --full` to refit models and repeat sampling. Outputs go to `output/`. Table S1 contains aggregate reviewer ratings. Plots omit video frames and map boundaries.
+Run `python code/run_all.py --stages 18` to reproduce Table S7 alone. Run `python code/run_all.py --full` to refit models and repeat sampling. Outputs go to `output/`. Table S1 contains aggregate reviewer ratings. Plots omit video frames and map boundaries.
 
 ## Study identifiers
 
 Read IDs as strings. Join scenes to videos by `video_id`, and activities and elements to scenes by `scene_id`. Use `element_id` for dictionary lookups. Times are in seconds.
 
-Each search record has a study ID. Equal `source_group` values identify repeated videos across searches. Blank values indicate unmatched records. This review version omits platform IDs and links. Platform IDs will be provided upon publication.
+Each search record has a study ID. Equal `source_group` values identify repeated videos across searches. Blank values indicate unmatched records. [Douyin video IDs](data/douyin_video_ids.csv.gz) link 41,856 classified records to 37,894 distinct videos via `video_id`. The other 220 classified records have no match. Import both columns as text to preserve leading zeros and all 19 digits of each platform ID.
