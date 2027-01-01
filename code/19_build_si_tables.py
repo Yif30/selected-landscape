@@ -1,4 +1,4 @@
-"""Build Tables S2–S6 after estimation. Table S1 uses aggregate reviewer ratings."""
+"""Build Tables S2–S6 after estimation. Table S1A reports aggregate ratings. Stage 15 builds Table S1B."""
 from __future__ import annotations
 
 import argparse
@@ -281,7 +281,7 @@ def main() -> None:
             "TableS5_joint_model_candidates_summary": build_s5(out),
             "TableS6_joint_retained_and_reversed": build_s6(out),
         },
-        "note": "Table S1 contains aggregate reviewer ratings.",
+        "note": "Table S1A is released as aggregate ratings. Stage 15 builds Table S1B.",
     }
     (out / "SI_tables_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

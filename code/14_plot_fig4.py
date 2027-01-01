@@ -1,370 +1,241 @@
-"""Plot the two-panel Fig. 4 from the final figure_data/Fig4 tables."""
-
-from __future__ import annotations
-
+"""Render Fig. 4a–e and Fig. S2. Stage 18 computes the clustered intervals."""
 import argparse
+import csv
 from pathlib import Path
 
+import matplotlib.font_manager as fonts
 import numpy as np
 import pandas as pd
-import matplotlib
+import pypdfium2 as pdf
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.lib.colors import HexColor
+from reportlab.pdfbase import pdfmetrics as fm
+from reportlab.pdfbase.ttfonts import TTFont
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import Patch, Rectangle
-from matplotlib.lines import Line2D
-
-from geo_common import OUT, ROOT, geo_source_path
-
-
-ENV = [
-    "Architecture",
-    "Natural features",
-    "Street infrastructure",
-    "Landscape decoration",
-    "Commercial signage",
-    "Consumption interfaces",
-    "Display facilities",
-]
-BEH = [
-    "Digital production",
-    "Performance",
-    "Consumption",
-    "Social interaction",
-    "Rest",
-    "Movement",
-]
-BC = {
-    "Digital production": "#587E98",
-    "Performance": "#D6A071",
-    "Consumption": "#E1BF86",
-    "Social interaction": "#9A7060",
-    "Rest": "#B8C9AD",
-    "Movement": "#ACB9C6",
-    "Other": "#D9D9D9",
-}
-XL = {
-    "log_density": "POI density",
-    "diversity": "POI diversity",
-    "commercial_share": "Commercial POI share",
-    "tourism_share": "Tourism POI share",
-    "impervious_share": "Impervious-surface share",
-    "water_share": "Water share",
-    "vegetation_water_share": "Vegetation + water share",
-    "log_junction_density": "Junction density",
-    "pedestrian_length_share": "Pedestrian-road share",
-    "log_population_density": "Residential population density",
-    "log_nightlight": "Nighttime light (1 km)",
-    "building_coverage": "Building coverage",
-    "log_median_building_area": "Median footprint area",
-    "median_compactness": "Footprint compactness",
-    "orientation_coherence4": "Orientation coherence",
-    "log_area_heterogeneity": "Footprint-size heterogeneity",
-    "log_building_density": "Building density",
-    "median_elongation": "Footprint elongation",
-    "log_nearest_centroid_distance": "Nearest-building distance",
-    "elevation_relief_m": "Elevation relief",
-    "mean_slope_deg": "Mean slope",
-    "mean_elevation_m": "Mean elevation",
-    "brand_share": "Listed-brand POI share",
-    "morphology": "Block morphology",
-    "city_log_gdp_total": "City GDP",
-    "city_log_gdp_pc": "City GDP per capita",
-    "city_log_population": "City population",
-    "city_primary_share": "City primary-sector share",
-    "city_secondary_share": "City secondary-sector share",
-    "city_tertiary_share": "City tertiary-sector share",
-    "city_urban_share": "City urbanization",
-    "prov_log_gdp_total": "Provincial GDP",
-    "prov_log_gdp_pc": "Provincial GDP per capita",
-    "prov_log_population": "Provincial population",
-    "prov_primary_share": "Provincial primary-sector share",
-    "prov_secondary_share": "Provincial secondary-sector share",
-    "prov_tertiary_share": "Provincial tertiary-sector share",
-    "prov_urban_share": "Provincial urbanization",
-    "prov_log_income_pc": "Provincial income per capita",
-}
-LAYERS = ["邻近环境", "城市背景", "省级背景"]
-POS = "#2A7B76"
-NEG = "#D27B2C"
+from common import OUT, source_path
+from plot_fig_s2 import plot_s2
 
 
-def main() -> None:
+def register_fonts():
+    for family in ("Arial", "Liberation Sans", "DejaVu Sans"):
+        try:
+            paths = [fonts.findfont(fonts.FontProperties(family=family, weight=weight),
+                                    fallback_to_default=False) for weight in ("normal", "bold")]
+        except ValueError:
+            continue
+        for name, path in zip(("reg", "bold"), paths):
+            fm.registerFont(TTFont(name, path))
+        return
+
+
+def plot_fig4(out_dir, data_dir):
+    register_fonts()
+
+    def read(path):
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    def table(letter):
+        return read(source_path("results/SI/" + {
+            "A": "TableS7A_jaccard_by_POI_density.csv",
+            "B": "TableS7B_scene_and_exposure_pct.csv",
+            "C": "TableS7C_focal_media_contributions.csv",
+        }[letter]))
+
+    def quart(row): return [float(row['Q'+str(i)]) for i in range(1,5)]
+    ja,sh,contrib=[table(letter) for letter in 'ABC']
+    assert [r['scene'] for r in ja]==['S1','S2','S3','S4']
+    for i, row in enumerate(sh[:4], 1):
+        assert row["measure"].endswith(f"(S{i}, % of screen time)")
+    for row in sh[4:8]:
+        row["measure"] = row["measure"].removesuffix(" (% of S2 exposure)")
+    assert [r["measure"] for r in sh[4:8]] == [
+        "S2: Landscape decoration", "S2: Architecture",
+        "S2: Display facilities", "S2: Commercial signage"]
+    assert all(r['indicator']=='log_area_heterogeneity' for r in sh[:8])
+    def fig(name):return read(data_dir / (name + '.csv'))
+    gains={(r['outcome'],r['layer']):r for r in fig('scale_comparison')}
+    def city_rows(name):
+        return [r for r in fig(name) if r['outcome']=='focal_media_share' and r['term'].startswith('city_')]
+    net={r['term']:r for r in city_rows('Fig4e_net_effects')}
+    parts={(r['term'],r['component']):float(r['effect_pp']) for r in city_rows('Fig4e_components')}
+    cities=[('log_population','Population'),('log_gdp_total','Total GDP'),('urban_share','Urbanization rate'),('tertiary_share','Tertiary sector share'),('log_gdp_pc','GDP per capita'),('secondary_share','Secondary sector share'),('primary_share','Primary sector share')]
+    assert set(net)=={'city_'+key for key,_ in cities}
+    for item,idx in [('Digital production',0),('Performance',4)]:
+        assert abs(parts['city_log_population',item]-float(contrib[idx]['contribution_pp_per_sd']))<1e-8
+    ci = pd.read_csv(data_dir / "Fig4c_means_CI.csv")
+    assert len(ci) == 16
+    for row in sh[4:8]:
+        group = ci[ci.category == row["measure"][4:]]
+        assert group.quartile.tolist() == ["Q1", "Q2", "Q3", "Q4"]
+        np.testing.assert_allclose(group.mean_pct, quart(row), atol=1e-8)
+    W,H=510,507
+    c=Canvas(str(out_dir / 'Fig4.pdf'),pagesize=(W,H))
+    c.setTitle('Geographic variation in short-video representations of place')
+    c.setAuthor('')
+    ink='#192B36';gray='#435562';grid='#D8DFE2';paper='#FFFFFF'
+    sc=['#497697','#AC6340','#6F8854','#836C94']
+    blue='#447CA2';orange='#CE8143'
+    def txt(x,y,s,size=7.5,co=ink,align='l',bold=False):
+        font='bold' if bold else 'reg'
+        tw=fm.stringWidth(s,font,size)
+        # Allow slightly wider substitute fonts on systems without Arial.
+        if align == 'l' and tw > W - x - 1:
+            size *= (W - x - 1) / tw
+            tw = fm.stringWidth(s, font, size)
+        left=x-{'l':0,'c':tw/2,'r':tw}[align]
+        assert left>0 and left+tw<W and 0<y<H,(left,s)
+        c.setFillColor(HexColor(co));c.setFont(font,size)
+        {'l':c.drawString,'c':c.drawCentredString,'r':c.drawRightString}[align](x,H-y,s)
+    def ln(x,y,X,Y,col=grid,w=.45):
+        c.setLineWidth(w);c.setStrokeColor(HexColor(col));c.line(x,H-y,X,H-Y)
+    def rect(x,y,w,h,color):
+        c.setFillColor(HexColor(color));c.rect(x,H-y-h,w,h,fill=1,stroke=0)
+    def mark(x,y,col,r=2.5,shape=0):
+        c.setLineWidth(.5);c.setFillColor(HexColor(col));c.setStrokeColor(HexColor(paper))
+        if not shape:c.circle(x,H-y,r,fill=1,stroke=1)
+        else:
+            p=c.beginPath();v=[[],[(-1,-1),(1,-1),(1,1),(-1,1)],[(0,-1.32),(-1.2,1),(1.2,1)],[(0,-1.32),(-1.27,0),(0,1.32),(1.27,0)]][shape]
+            for i,(a,b) in enumerate(v):(p.moveTo if not i else p.lineTo)(x+r*a,H-y-r*b)
+            p.close();c.drawPath(p,stroke=1,fill=1)
+    def title(x,y,key,h,sub):
+        txt(x,y,key,11.5,ink,bold=True);txt(x+13,y,h,9.6,ink,bold=True);txt(x+13,y+12,sub,7.65,gray)
+    def num(x,n=1):return f'{x:+.{n}f}'.replace('-','−')
+    def mix(a,b,p):
+        return '#' + ''.join(f'{round(int(a[i:i+2],16)*(1-p)+int(b[i:i+2],16)*p):02x}' for i in (1,3,5))
+    # a: outcomes aligned to b–e, with feature shares calculated over all forms.
+    title(4,12,'a','Predictive performance across geographic scales','Reduction in mean squared error relative to the video-count baseline in held-out provinces (%)')
+    groups=[('Scene form',[('scene_S'+str(i),'S'+str(i)) for i in range(1,5)],30),
+            ('Environmental exposure across all scenes',[('env_share_1','Architecture'),('env_share_4','Landscape\ndecoration'),('env_share_5','Commercial\nsignage'),('env_share_7','Display\nfacilities')],44),
+            ('Focal behavior',[('focal_behavior_1','Digital\nproduction'),('focal_behavior_2','Performance'),('focal_media_share','Overall media\norientation')],46)]
+    layers=[('邻近环境','Neighborhood'),('城市背景','City'),('省级背景','Province')]
+    for j,(_,lab) in enumerate(layers):txt(61,83+16*j,lab,7.8,ink,'r')
+    x=66
+    for header,fields,width in groups:
+        span=len(fields)*width
+        txt(x+span/2,39,header,7.9,ink,'c',True);ln(x,43,x+span-1,43,'#8296A0',.6)
+        for key,lab in fields:
+            xx=x+width/2-.5
+            names=lab.split('\n')
+            for i,name in enumerate(names):
+                txt(xx,58+(i-(len(names)-1)/2)*8.1,name,7.15,gray,'c')
+            for j,(layer,_) in enumerate(layers):
+                data=gains[key,layer]
+                assert int(data['n'])==164
+                v=100*float(data['prediction_R2_vs_control'])
+                strength=min(1,abs(v)/24)**.92
+                color=mix('#F4F6F6','#216761' if v>0 else '#B9583F',strength)
+                rect(x,72+j*16,width-.9,15.1,color)
+                txt(xx,82.5+j*16,num(v),8.05,paper if strength>.7 else ink,'c',True)
+            x+=width
+        x+=3
+    ln(4,130,506,130,'#BFCBD0',.52)
+    # b and c: matched building-footprint quartiles
+    title(4,147,'b','Scene composition','Share of screen time by scene form (%)')
+    title(253,147,'c','Features of curated local scenes','Share of environmental exposure within S2 (%)')
+    title(4,328,'d','Similarity across provinces','Mean Jaccard similarity of environmental elements')
+    title(236,328,'e','Focal activities across urban contexts','Media orientation in separate models for each city indicator')
+    def axes(x,w,top,bot,maximum,ticks,fmt):
+        X=lambda i:x+w*i/3
+        Y=lambda a:bot-(bot-top)*a/maximum
+        for a in ticks:
+            y=Y(a);ln(x,y,x+w,y,grid if a else '#97A9B1');txt(x-5,y+2.4,fmt(a),7.2,gray,'r')
+        for i in range(4):txt(X(i),bot+12,'Q'+str(i+1),7.55,gray,'c')
+        return X,Y
+    def series(X,Y,data,lab,col,sh,offset,marker=2.4):
+        for j in range(3):ln(X(j),Y(data[j]),X(j+1),Y(data[j+1]),col,1.45)
+        for j in range(4):
+            # When nearly coincident, nest a smaller marker in the larger one.
+            r=marker
+            if lab=='S2 Curated local' and j==0: r=3.7
+            if lab=='S3 Glocal' and j==0: r=2.0
+            if lab=='S4 Global' and j==3: r=3.25
+            if lab=='S2 Curated local' and j==3: r=1.9
+            mark(X(j),Y(data[j]),col,r,sh)
+        end=Y(data[-1]);ln(X(3)+3.5,end,X(3)+9,end+offset,col,.7)
+        txt(X(3)+11,end+offset+2.5,lab,7.5,ink)
+    def xlabel(x,y,s):txt(x,y,s,7.6,gray,'c')
+    label='Variation in building footprint size (low to high)'
+    for i in range(4):
+        y=173+26*i;xx=23
+        txt(xx-5,y+11.6,'Q'+str(i+1),7.6,ink,'r')
+        assert abs(sum(quart(row)[i] for row in sh[:4])-100)<1e-6
+        for j,row in enumerate(sh[:4]):
+            a=quart(row)[i];width=a*205/100
+            rect(xx,y,width-.5,18,sc[j])
+            if j<2:txt(xx+width/2,y+11.8,f'{a:.1f}',8,paper,'c',j==1)
+            xx+=width
+    for x,s,col in zip([21,64,138,188],['S1 Local','S2 Curated local','S3 Glocal','S4 Global'],sc):
+        rect(x,277,6,6,col);txt(x+8,282.6,s,7.25)
+    xlabel(122,300,label)
+    X,Y=axes(277,134,174,271,30,[0,10,20,30],str)
+    # Each pair shares the same quartile, with small offsets for legibility.
+    styles=[(5,'#426677',0,5,-3.7),(4,'#B8766D',1,-5,3.7),
+            (7,'#B38338',3,-1,3.7),(6,'#775788',2,1,-3.7)]
+    for i,cl,shape,dy,dx in styles:
+        v=quart(sh[i])
+        for j in range(3):
+            ln(X(j)+dx,Y(v[j]),X(j+1)+dx,Y(v[j+1]),cl,1.22)
+        end=Y(v[-1])
+        ln(X(3)+dx+2.9,end,424,end+dy,cl,.65)
+        txt(426,end+dy+2.5,sh[i]['measure'][4:],7.5,ink)
+    for i,cl,shape,dy,dx in styles:
+        for j,row in enumerate(ci.loc[ci.category==sh[i]['measure'][4:]].itertuples()):
+            assert 0<row.low_pct<row.mean_pct<row.high_pct<30
+            xx=X(j)+dx
+            ln(xx,Y(row.low_pct),xx,Y(row.high_pct),cl,.77)
+            for v in (row.low_pct,row.high_pct):ln(xx-1.85,Y(v),xx+1.85,Y(v),cl,.77)
+            mark(xx,Y(row.mean_pct),cl,2.15,shape)
+    xlabel(378,300,label)
+    ln(4,311,506,311,'#BFCBD0',.52)
+    # d: pairwise similarity within each POI-density quartile.
+    X,Y=axes(26,130,362,464,.08,[0,.02,.04,.06,.08],lambda a:f'{a:.2f}')
+    for i,lab,shape,dy in [(0,'S1 Local',0,0),(3,'S4 Global',1,5),(1,'S2 Curated local',3,-5),(2,'S3 Glocal',2,0)]:
+        series(X,Y,quart(ja[i]),lab,sc[i],shape,dy)
+    xlabel(117,495,'Neighborhood POI density (low to high)')
+    # e: two oppositely signed components and the separate net estimate with its own CI.
+    for x,col,lab in [(246,blue,'Digital production'),(321,orange,'Performance')]:
+        rect(x,350,6.5,6.5,col);txt(x+9,356,lab,7.25)
+    ln(389,353.4,402,353.4,ink,1);mark(395.5,353.4,ink,2,3)
+    txt(405,356,'Net association (95% CI)',7.25)
+    bar=lambda v:375+9.5*v
+    pt=lambda v:462+9.5*v
+    for transform in [bar,pt]:
+        for v in [-4,0,4]:
+            x=transform(v)
+            ln(x,364,x,467,'#8A9AA1' if v==0 else '#E0E7E9',.68 if v==0 else .42)
+            txt(x,479,str(v).replace('-','−'),7.1,gray,'c')
+    for j,(key,lab) in enumerate(cities):
+        key='city_'+key
+        v=net[key];y=371+14.8*j
+        assert int(v['n'])==179
+        lo,hi,b=[float(v[k]) for k in ['low_pp','high_pp','estimate_pp']]
+        dp,perf,other=[parts[key,comp] for comp in ['Digital production','Performance','Other']]
+        assert abs(b-dp-perf-other)<1e-9 and abs(other)<.001 and dp*perf<0
+        assert -4<lo<b<hi<4
+        txt(323,y+2.5,lab,7.5,ink,'r')
+        for val,color in [(dp,blue),(perf,orange)]:
+            rect(min(bar(0),bar(val)),y-4.3,abs(bar(val)-bar(0)),8.6,color)
+        ln(bar(0),y-4.3,bar(0),y+4.3,paper,.5)
+        ln(pt(lo),y,pt(hi),y,ink,.85)
+        for v in [lo,hi]:ln(pt(v),y-1.85,pt(v),y+1.85,ink,.75)
+        mark(pt(b),y,ink,2.25,3)
+    xlabel(375,495,'Percentage points per SD of each city indicator')
+    c.save()
+
+    with pdf.PdfDocument(str(out_dir / "Fig4.pdf")) as doc:
+        doc[0].render(scale=3).to_pil().save(out_dir / "Fig4.png")
+
+
+def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", type=Path, default=OUT / "figure_data/Fig4")
+    parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--output", type=Path, default=OUT / "figures")
     args = parser.parse_args()
-    data_dir = args.data_dir.resolve()
-    out_dir = args.output.resolve()
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    scale = pd.read_csv(data_dir / "scale_comparison.csv")
-    b = pd.read_csv(data_dir / "Fig4a_associations.csv")
-    c = pd.read_csv(data_dir / "Fig4b_components.csv")
-    net = pd.read_csv(data_dir / "Fig4b_net_effects.csv")
-    xr = pd.read_csv(geo_source_path("geography_indicators.csv"), keep_default_na=False)
-    xr = xr[xr["kind"].isin(["numeric", "categorical"])].copy()
-    if scale.empty or b.empty or c.empty or net.empty:
-        raise AssertionError("Fig. 4 input tables must be non-empty")
-    if set(xr["term"]) != set(XL):
-        raise AssertionError("indicator registry terms differ from Fig. 4 label mapping")
-    xl = dict(XL)
-    xl.update(
-        {
-            "shape_street_network": "Street network vs linear path †",
-            "shape_node_cluster": "Node cluster vs linear path †",
-        }
-    )
-    plt.rcParams.update(
-        {
-            "font.family": "sans-serif",
-            "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
-            "font.size": 7.5,
-            "mathtext.fontset": "custom",
-            "mathtext.rm": "Arial",
-            "mathtext.it": "Arial:italic",
-            "mathtext.bf": "Arial:bold",
-            "axes.labelsize": 7.5,
-            "xtick.labelsize": 7.5,
-            "ytick.labelsize": 7.5,
-            "axes.spines.top": False,
-            "axes.spines.right": False,
-            "axes.linewidth": 0.6,
-            "pdf.fonttype": 42,
-            "svg.fonttype": "none",
-            "text.color": "#252A2D",
-            "axes.labelcolor": "#252A2D",
-            "legend.frameon": False,
-            "savefig.facecolor": "white",
-        }
-    )
-
-    W, H = 178, 208
-    origin = 108
-    fig = plt.figure(figsize=(W / 25.4, H / 25.4))
-
-    def ax(x, y, w, h):
-        return fig.add_axes([x / W, 1 - (y - origin + h) / H, w / W, h / H])
-
-    def text(x, y, s, size=7.5, **kw):
-        return fig.text(x / W, 1 - (y - origin) / H, s, fontsize=size, va="top", **kw)
-
-    def title(letter, x, y, s):
-        text(x, y, letter, 10.5, weight="bold")
-        text(x + 5, y + 0.2, s, 9, weight="bold")
-
-    def bare(aa):
-        for sp in aa.spines.values():
-            sp.set_visible(False)
-        aa.tick_params(length=0)
-
-    # Joint and decomposition panels share the predictor column.
-    rows = []
-    headers = []
-    cy = {}
-    y = 0
-    for layer in LAYERS:
-        headers.append(
-            (y, {"邻近环境": "Neighborhood", "城市背景": "City", "省级背景": "Provincial"}[layer])
-        )
-        y += 1.1
-        for t in xr[xr["layer"].eq(layer)]["term"]:
-            for term in (["shape_street_network", "shape_node_cluster"] if t == "morphology" else [t]):
-                rows.append(term)
-                cy[term] = y
-                y += 1
-        y += 0.55
-    nrows = y - 0.55
-    top, bottom = 130, 263
-    h = bottom - top
-    title("a", 44, 112, "Multivariable associations")
-    title("b", 115, 112, "Behavioral decomposition")
-    bouts = (
-        [f"scene_S{i}" for i in range(1, 5)]
-        + ["environment_gini"]
-        + [f"env_gini_{i}" for i in range(1, 8)]
-        + [f"focal_behavior_{i}" for i in range(1, 7)]
-        + [f"background_behavior_{i}" for i in range(1, 7)]
-    )
-    names = (
-        ["S1 Local", "S2 Curated local", "S3 Glocal", "S4 Global"]
-        + ["Overall"]
-        + ENV
-        + BEH
-        + BEH
-    )
-    if set(b["outcome"]) - set(bouts):
-        raise AssertionError(f"unexpected candidate outcomes: {set(b['outcome']) - set(bouts)}")
-    if set(b["term"]) - set(cy):
-        raise AssertionError(f"unexpected candidate terms: {set(b['term']) - set(cy)}")
-    if set(net["term"]) != set(rows) or set(c["term"]) != set(rows):
-        raise AssertionError("decomposition tables do not cover all predictor rows")
-
-    ba = ax(44, top, 64, h)
-    bare(ba)
-    ba.set(xlim=(-0.5, 23.5), ylim=(nrows - 0.45, -0.45), xticks=[], yticks=[])
-    for i0, i1 in [(-0.5, 3.5), (3.5, 11.5), (11.5, 17.5), (17.5, 23.5)]:
-        ba.add_patch(
-            Rectangle((i0 + 0.08, -0.45), i1 - i0 - 0.16, nrows, facecolor="#F7F9F9", edgecolor="none", zorder=0)
-        )
-    for x, label in [
-        (1.5, "Scene\nforms"),
-        (7.5, "Environmental\nGini"),
-        (14.5, "Focal-\nfigure\nbehaviors"),
-        (20.5, "Background-\nfigure\nbehaviors"),
-    ]:
-        text(44 + (x + 0.5) / 24 * 64, 119, label, 7.5, ha="center", weight="bold", linespacing=1.05)
-    for j, name in enumerate(names):
-        fig.text(
-            (44 + (j + 0.5) / 24 * 64) / W,
-            1 - (265 - origin) / H,
-            name,
-            fontsize=7.5,
-            rotation=-90,
-            rotation_mode="anchor",
-            ha="left",
-            va="center",
-        )
-    text(115 + 13.5, 119, "Focal figures\nMedia-oriented\nshare", 7.5, ha="center", weight="bold", linespacing=1.2)
-    text(147 + 13.5, 119, "Background figures\nEveryday-practice\nshare", 7.5, ha="center", weight="bold", linespacing=1.2)
-    for yy, g in headers:
-        py = top + (yy + 0.45) / nrows * h
-        text(42, py - 1, g, 8, ha="right", weight="bold", color="#43545C")
-        ba.axhspan(yy - 0.4, yy + 0.5, color="white", zorder=1)
-    for t in rows:
-        text(
-            42,
-            top + (cy[t] + 0.45) / nrows * h - 1.15,
-            xl[t],
-            7.5,
-            ha="right",
-            weight="bold" if xl[t] in ["POI density", "Footprint-size heterogeneity", "City population"] else "normal",
-        )
-    bsig = 0
-    brev = 0
-    for r in b.itertuples():
-        yy = cy[r.term]
-        xx = bouts.index(r.outcome)
-        color = POS if r.ame_joint > 0 else NEG
-        sig = r.q_joint_global < 0.05
-        rev = np.sign(r.ame_joint) != np.sign(r.ame_uni)
-        if not (sig and rev):
-            ba.plot(
-                xx,
-                yy,
-                "o",
-                mfc=color if sig and not rev else "white",
-                mec=color,
-                mew=0.75,
-                ms=3.5,
-                zorder=3,
-            )
-        if rev:
-            ba.plot(xx, yy, "s", mfc="none", mec="#455157", mew=0.5, ms=6.3 if sig else 5.3, zorder=4)
-            brev += 1
-        if sig and rev:
-            ba.plot(xx, yy, marker="*", ls="", mfc="white", mec=color, mew=0.6, ms=5.5, zorder=5)
-        bsig += int(sig)
-    csum = 0
-    for i, outcome in enumerate(["focal_media_share", "background_everyday_share"]):
-        ca = ax(115 + i * 32, top, 27, h)
-        ca.set(xlim=(-10, 10), ylim=(nrows - 0.45, -0.45), yticks=[], xticks=[-10, 0, 10])
-        ca.axvline(0, color="#9BA3A6", lw=0.5, zorder=0)
-        ca.tick_params(axis="x", length=2, pad=2)
-        for sp in ["left", "top", "right"]:
-            ca.spines[sp].set_visible(False)
-        for yy, g in headers:
-            ca.axhspan(yy - 0.4, yy + 0.5, color="white", zorder=1)
-        for t in rows:
-            yy = cy[t]
-            nn = net[net["term"].eq(t) & net["outcome"].eq(outcome)].iloc[0]
-            dd = c[c["term"].eq(t) & c["outcome"].eq(outcome)]
-            left = right = 0
-            for r in dd.itertuples():
-                v = r.effect_pp
-                start = right if v >= 0 else left
-                ca.barh(yy, v, left=start, height=0.5, color=BC[r.component], edgecolor="none", zorder=2)
-                if v >= 0:
-                    right += v
-                else:
-                    left += v
-            if not (-10 <= left <= right <= 10 and nn.low_pp >= -10 and nn.high_pp <= 10):
-                raise AssertionError(f"decomposition outside Fig. 4 axis: {outcome} {t}")
-            ca.errorbar(
-                nn.estimate_pp,
-                yy - 0.05,
-                xerr=[[nn.estimate_pp - nn.low_pp], [nn.high_pp - nn.estimate_pp]],
-                fmt="D",
-                mfc="#202020" if nn.q_global < 0.05 else "white",
-                mec="#202020",
-                mew=0.6,
-                ms=2.5,
-                lw=0.5,
-                ecolor="#202020",
-                capsize=0,
-                zorder=5,
-            )
-            csum += 1
-    text(144.5, 269, "Estimate (pp per SD / contrast)", 7.5, ha="center")
-    fig.legend(
-        [Patch(facecolor=v) for v in BC.values()]
-        + [Line2D([], [], marker="D", mfc="white", mec="#202020", color="#202020", ms=3, lw=0.6)],
-        list(BC) + ["Net + 95% CI"],
-        loc="upper left",
-        bbox_to_anchor=(112 / W, 1 - (275 - origin) / H),
-        ncol=2,
-        fontsize=7.5,
-        handlelength=1,
-        handletextpad=0.4,
-        columnspacing=0.8,
-        labelspacing=0.2,
-        borderaxespad=0,
-    )
-    text(112, 290, r"Filled diamonds indicate $q$ < 0.05.", 7.5)
-    text(3, 298, "a  Teal indicates a positive marginal effect and orange a negative one.", 7.5)
-    fig.legend(
-        [
-            Line2D([], [], marker="o", mfc=POS, mec=POS, ls="", ms=3.5),
-            Line2D([], [], marker="o", mfc="white", mec=POS, ls="", ms=3.5),
-            Line2D([], [], marker="s", mfc="none", mec="#455157", ls="", ms=4.5),
-            Line2D([], [], marker="*", mfc="white", mec="#455157", ls="", ms=5.5),
-        ],
-        [r"Retained: $q$ < 0.05, same sign", "Not retained", "Sign reversal", r"Reversal with $q$ < 0.05"],
-        loc="upper left",
-        bbox_to_anchor=(3 / W, 1 - (303 - origin) / H),
-        ncol=4,
-        columnspacing=1.2,
-        fontsize=7.5,
-        handlelength=1,
-        handletextpad=0.4,
-        labelspacing=0.2,
-        borderaxespad=0,
-    )
-    text(3, 310, r"† Linear path is the reference. Morphology $q$ tests the full factor. All $q$ values use global FDR correction.", 7.5)
-
-    # Drawing-time sanity checks derived from the tables themselves.
-    if csum != len(rows) * 2:
-        raise AssertionError("decomposition net-row count mismatch")
-    err = (
-        c.groupby(["term", "outcome"])["effect_pp"].sum()
-        - net.set_index(["term", "outcome"])["estimate_pp"]
-    ).abs().max()
-    if err >= 1e-8:
-        raise AssertionError(f"component additivity error too large: {err}")
-    for ext in ["pdf", "svg", "png"]:
-        fig.savefig(out_dir / f"Fig4.{ext}", dpi=600)
-    plt.close(fig)
-    print(
-        "FIG4 SAVED",
-        {
-            "candidates": int(len(b)),
-            "candidate_significant": int(bsig),
-            "candidate_reversals": int(brev),
-            "decomposition_net_rows": int(csum),
-            "max_additivity_error_pp": float(err),
-            "output": str(out_dir / "Fig4.pdf"),
-        },
-    )
+    args.output.mkdir(parents=True, exist_ok=True)
+    folder = args.data_dir or source_path("figure_data/Fig4/scale_comparison.csv").parent
+    plot_fig4(args.output, folder)
+    plot_s2(source_path("figure_data/FigS2/FigS2_associations.csv"), args.output)
 
 
 if __name__ == "__main__":

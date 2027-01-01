@@ -145,13 +145,13 @@ def main() -> None:
     def run(exp, repeat, fold, train_blocks, test_blocks, sampled, strict=False):
         if (exp, repeat, fold) in completed:
             return
-        train_mask = np.isin(bc, list(train_blocks))
+        train_mask = pd.Series(bc, copy=False).isin(train_blocks).to_numpy()
         test = sampled[np.isin(bc[sampled], list(test_blocks))]
         removed_sources = set()
         if strict:
             test_sources = set(src[pc == fold])
             removed_sources = set(src[train_mask]) & test_sources
-            train_mask &= ~np.isin(src, list(removed_sources)) & known_source
+            train_mask &= ~pd.Series(src, copy=False).isin(removed_sources).to_numpy() & known_source
             rng = np.random.default_rng(SEED + repeat)
             tr = []
             for b in sorted(train_blocks):
@@ -230,7 +230,7 @@ def main() -> None:
             n_train_provinces=len(set(pc[train])), n_test_provinces=len(set(pc[test])),
             ranking_scenes=len(s) if exp == "A_original" else int(train_mask.sum()),
             sampled_shared_source_videos=len(overlap), purged_source_videos=len(removed_sources),
-            purged_training_scenes=int(np.sum(np.isin(bc, list(train_blocks)) & ~train_mask)),
+            purged_training_scenes=int(np.sum(pd.Series(bc, copy=False).isin(train_blocks).to_numpy() & ~train_mask)),
             train_test_block_overlap=0,
             train_test_province_overlap=len(set(pc[train]) & set(pc[test])),
         ))
@@ -246,7 +246,8 @@ def main() -> None:
                 experiment=exp, repeat=repeat, fold=fold, q=q, n_features=n,
                 ordered_element_ids_sha256=hashlib.sha256("\n".join(ids[order[:n]]).encode()).hexdigest(),
             ))
-        save()
+        if len(audit) % 50 == 0:
+            save()
         print(f"{exp} repeat={repeat} fold={fold} F1_80={result[1][0]['macro_f1']:.4f} "
               f"F1_full={full:.4f} elapsed={time.time()-t0:.1f}s", flush=True)
 
@@ -279,6 +280,7 @@ def main() -> None:
                 run("C_province", repeat, province, train_blocks, test_blocks, sampled)
                 run("D_province_purged", repeat, province, train_blocks, test_blocks, sampled, strict=True)
 
+    save()
     m = pd.DataFrame(metrics)
     if len(m):
         summary = (

@@ -25,20 +25,21 @@ STAGES = {
     "12": "12_geography_exploratory_dimensions.py",
     "13": "13_build_fig4_data.py",
     "14": "14_plot_fig4.py",
+    "15": "15_behavior_sensitivity.py",
     "16": "16_scene_form_sensitivity.py",
     "17": "17_duplicate_video_sensitivity.py",
     "18": "18_table_s7.py",
     "19": "19_build_si_tables.py",
 }
 PIPE = ["01", "02", "03", "04", "05"]
-FULL = ["01", "02", "03", "04", "06", "07", "08", "09", "10", "11", "12", "13", "05", "14", "16", "17", "18", "19"]
+FULL = ["01", "02", "03", "04", "06", "07", "08", "09", "10", "11", "13", "15", "16", "17", "18", "19", "05", "14"]
 SMOKE = ["01", "02", "03", "06", "05", "14", "16s", "17"]
 FIGURES = ["05", "14"]
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--figures-only", action="store_true", help="plot Figs. 1-4 from released figure_data")
+    ap.add_argument("--figures-only", action="store_true", help="plot Figs. 1–4 and S2 from the released tables")
     ap.add_argument("--smoke", action="store_true", help="check core models and run one sampling repeat")
     ap.add_argument("--full", action="store_true", help="full recomputation from structured data")
     ap.add_argument("--verify", action="store_true", help="validate repository consistency")
@@ -69,6 +70,7 @@ def main() -> None:
         env["LANDSCAPE_OUTPUT_DIR"] = str(ROOT)
 
     if args.verify:
+        env["LANDSCAPE_OUTPUT_DIR"] = str(ROOT)
         cmd = [sys.executable, str(CODE / "99_validate_repository.py")]
         subprocess.run(cmd, cwd=ROOT, check=True, env=env)
         return
@@ -95,14 +97,8 @@ def main() -> None:
         key = "16" if smoke_s2 else stage
         script = STAGES[key]
         command = [sys.executable, str(CODE / script)]
-        if key == "05":
+        if key in {"05", "14"}:
             command += ["--output", str(fig_out)]
-        elif key == "14":
-            command += ["--output", str(fig_out)]
-            data_dir = out_dir / "figure_data/Fig4"
-            if args.figures_only or not (data_dir / "scale_comparison.csv").exists():
-                data_dir = ROOT / "figure_data/Fig4"
-            command += ["--data-dir", str(data_dir)]
         elif key == "16" and smoke_s2:
             command += ["--block-repeats", "1", "--province-repeats", "1", "--output", "results/S2_scene_form_validation_smoke"]
         elif key == "16":

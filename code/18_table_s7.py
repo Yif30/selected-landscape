@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
 
-from common import CONFIG, OUT, ROOT, SCENES, environment, read
+from common import CONFIG, OUT, ROOT, SCENES, environment, read, save
 
 QUARTILES = ["Q1", "Q2", "Q3", "Q4"]
 
@@ -58,7 +58,7 @@ def similarity(s, e, geo):
 def exposure(s, e, geo):
     """Duration shares within blocks, averaged equally within each quartile."""
     scenes = s.groupby(["block_id", "scene"]).duration_seconds.sum().unstack(fill_value=0)
-    shares = scenes[SCENES].div(scenes.sum(axis=1), axis=0).add_suffix(" share")
+    shares = scenes[SCENES].div(scenes.sum(axis=1), axis=0)
     s2 = s.loc[s.scene == "S2", ["scene_id", "block_id", "duration_seconds"]]
     items = e.merge(s2, on="scene_id", validate="m:1")
     categories = items.groupby(["block_id", "category"]).duration_seconds.sum().unstack(fill_value=0)
@@ -81,7 +81,34 @@ def exposure(s, e, geo):
 
     footprints = means("log_area_heterogeneity", shares.columns[:-1], [49, 48, 48, 48])
     pedestrian = means("pedestrian_length_share", shares.columns[-1:], [51, 51, 50, 51])
-    return pd.concat([footprints, pedestrian]).rename_axis("measure")
+    # Pointwise intervals for the four S2 categories in Fig. 4c.
+    from scipy.stats import t
+    groups = pd.qcut(geo["log_area_heterogeneity"].dropna(), 4, labels=QUARTILES)
+    intervals = []
+    for col in shares.columns[4:8]:
+        for quartile in QUARTILES:
+            ids = groups.index[groups == quartile]
+            values = 100 * shares.loc[ids, col]
+            mu = values.mean()
+            np.testing.assert_allclose(mu, footprints.loc[col, quartile])
+            # Intercept-only CR1 variance within each quartile, clustered by province.
+            residuals = (values - mu).groupby(geo.loc[ids, "province"]).sum()
+            g, n = len(residuals), len(values)
+            se = np.sqrt(g / (g - 1) * residuals.pow(2).sum()) / n
+            margin = t.ppf(.975, g - 1) * se
+            intervals.append([col.removeprefix("S2: "), quartile, n, g, mu, se,
+                              mu - margin, mu + margin])
+    ci = pd.DataFrame(intervals, columns=["category", "quartile", "n_blocks",
+        "n_provinces", "mean_pct", "cluster_se_pp", "low_pct", "high_pct"])
+    save(ci, "figure_data/Fig4/Fig4c_means_CI.csv")
+    scene_names = ["Local scenes", "Curated local scenes", "Glocal scenes", "Global scenes"]
+    labels = [f"{name} ({code}, % of screen time)" for name, code in zip(scene_names, SCENES)]
+    labels.extend(f"{col} (% of S2 exposure)" for col in shares.columns[4:8])
+    labels.extend(["S2: Neon lights (% of S2 commercial signage)",
+                   "S2: Stone-paved paths (% of S2 street infrastructure)"])
+    result = pd.concat([footprints, pedestrian])
+    result.index = pd.Index(labels, name="measure")
+    return result
 
 
 def behavior(s, geo):
@@ -114,7 +141,7 @@ def behavior(s, geo):
     y = pd.DataFrame(outcomes)
     beta = np.linalg.lstsq(design, y, rcond=None)[0][-1]
     result = pd.DataFrame({"mean_focal_share_pct": y.mean(), "contribution_pp_per_sd": beta})
-    ref = read("figure_data/Fig4/Fig4b_components.csv")
+    ref = read("figure_data/Fig4/Fig4e_components.csv")
     ref = ref[(ref.term == "city_log_population") & (ref.outcome == "focal_media_share")]
     expected = ref.set_index("component").effect_pp
     np.testing.assert_allclose(beta[[0, 4, -1]], [expected["Digital production"],

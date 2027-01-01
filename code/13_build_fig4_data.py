@@ -1,4 +1,4 @@
-"""Build Fig. 4a associations, Fig. 4b components and the Table S4 scale grid."""
+"""Build Fig. S2 associations, Fig. 4e components and the Table S4 scale grid."""
 from __future__ import annotations
 
 import hashlib
@@ -125,7 +125,7 @@ def main() -> None:
     cov = pd.DataFrame(cov_rows)
     cov.to_csv(fig4 / "Fig4_outcome_coverage.csv", index=False, encoding="utf-8-sig")
 
-    # ---- Fig. 4a: 75 candidate pairs with display status ----
+    # ---- Fig. S2: 75 candidate pairs with display status ----
     cand = read_result("joint/joint_candidate_univariate_vs_joint.csv", keep_default_na=False)
     same = np.sign(pd.to_numeric(cand["ame_joint"], errors="coerce")) == np.sign(
         pd.to_numeric(cand["ame_uni"], errors="coerce")
@@ -136,9 +136,11 @@ def main() -> None:
         ["Retained", "Significant reversal", "Nonsignificant reversal"],
         default="Nonsignificant same direction",
     )
-    cand.to_csv(fig4 / "Fig4a_associations.csv", index=False, encoding="utf-8-sig")
+    supp = OUT / "figure_data/FigS2"
+    supp.mkdir(parents=True, exist_ok=True)
+    cand.to_csv(supp / "FigS2_associations.csv", index=False, encoding="utf-8-sig")
 
-    # ---- Fig. 4b: same-sample linear decomposition ----
+    # ---- Fig. 4e: same-sample linear decomposition ----
     d = x.merge(y, on="block_id", validate="one_to_one").set_index("block_id")
     scenes = pd.read_csv(
         ROOT / "data/scenes.csv.gz",
@@ -259,8 +261,8 @@ def main() -> None:
     comps = pd.DataFrame(rows)
     net = pd.DataFrame(nets)
     audit_df = pd.DataFrame(audit)
-    comps.to_csv(fig4 / "Fig4b_components.csv", index=False, encoding="utf-8-sig")
-    net.to_csv(fig4 / "Fig4b_net_effects.csv", index=False, encoding="utf-8-sig")
+    comps.to_csv(fig4 / "Fig4e_components.csv", index=False, encoding="utf-8-sig")
+    net.to_csv(fig4 / "Fig4e_net_effects.csv", index=False, encoding="utf-8-sig")
     audit_df.to_csv(fig4 / "sample_audit.csv", index=False, encoding="utf-8-sig")
 
     # ---- data-driven summary and consistency checks ----
@@ -291,14 +293,14 @@ def main() -> None:
             "q_layer_global_lt05_rows": int((pd.to_numeric(scale["q_layer_global"], errors="coerce") < 0.05).sum()),
             "all_distinct_outcomes_retained_in_grid": int(cov["scale_status"].eq("estimated_3_scales").sum()) == int(grid["outcome"].nunique()),
         },
-        "panel_b": {
+        "fig_s2": {
             "candidates": int(len(cand)),
             "display_status": {str(k): int(v) for k, v in cand["display_status"].value_counts().items()},
             "by_model": {str(k): int(v) for k, v in cand["model_id"].value_counts().items()},
             "q_joint_global_lt05": int(pd.to_numeric(cand["q_joint_global"], errors="coerce").lt(0.05).sum()),
             "retained": int(retained_mask.sum()),
         },
-        "panel_c": {
+        "panel_e": {
             "net_rows": int(len(net)),
             "component_rows": int(len(comps)),
             "factors": int(net["factor"].nunique()),
@@ -326,9 +328,9 @@ def main() -> None:
         "FIG4 DATA COMPLETE",
         {
             "panel_a_rows": len(grid),
-            "panel_b_rows": len(cand),
-            "panel_c_nets": len(net),
-            "panel_c_components": len(comps),
+            "fig_s2_rows": len(cand),
+            "panel_e_nets": len(net),
+            "panel_e_components": len(comps),
             "max_additivity_error_pp": add_err,
         },
     )
